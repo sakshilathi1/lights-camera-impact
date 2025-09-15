@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lights! Camera! Impact!</title>
+  <meta name="viewport" content="width=1100, initial-scale=1.0" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://d3js.org/topojson.v3.min.js"></script>
+  <style>
+    :root {
+      --main-bg: #0a0a0a;
+      --panel-bg: #0a0a0a;
+      --accent: #ff0000;
+      --accent2: #d9a3a3;
+      --axis: #d9a3a3;
+      --label: #fff;
+      --legend-bg: #181010;
+      --legend-text: #fff;
+      --tooltip-bg: rgba(10, 0, 0, 0.95);
+      --tooltip-border: #ff0000;
+    }
+    body {
+      background: var(--main-bg);
+      color: var(--accent2);
+      font-family: 'Courier New', monospace;
+      margin: 0;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 40px auto 40px auto;
+      padding: 24px;
+      background: var(--panel-bg);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .viz-section {
+      width: 100%;
+      margin-bottom: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .viz-title {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent);
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      margin: 0 0 10px 0;
+      text-align: center;
+      font-weight: bold;
+    }
+    .viz-subtitle {
+      color: var(--accent2);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .viz-svg-container {
+      width: 900px;
+      max-width: 98vw;
+      background: #110000;
+      border-radius: 12px;
+      box-shadow: 0 0 18px #5c2a2a;
+      padding: 18px 0 18px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .chart-title {
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin: 0 0 8px 0;
+      text-align: center;
+      text-shadow: 0 0 6px var(--accent);
+    }
+    .axis text, .label, .legend text {
+      fill: var(--axis);
+      font-size: 14px;
+    }
+    .axis path, .axis line {
+      stroke: var(--axis);
+    }
+    .label {
+      fill: var(--label);
+      font-size: 16px;
+      text-shadow: 0 0 3px var(--label);
+    }
+    .legend {
+      font-size: 15px;
+      fill: var(--label);
+    }
+    .tooltip, .genre-tooltip, .killmap-tooltip {
+      position: absolute;
+      padding: 10px 14px;
+      background: var(--tooltip-bg);
+      border: 1px solid var(--tooltip-border);
+      border-radius: 4px;
+      color: var(--label);
+      font-size: 14px;
+      pointer-events: none;
+      box-shadow: 0 0 15px var(--accent);
+      z-index: 100;
+      max-width: 320px;
+    }
+    .blood-drop {
+      position: fixed;
+      background-color: #8a0303;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.2;
+    }
+    .skull {
+      text-anchor: middle;
+      dominant-baseline: middle;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    /* Donut Chart Custom Styles */
+    .bechdel-donut-container {
+      margin: 0 auto 60px auto;
+      padding: 32px 0 16px 0;
+      background: #181010;
+      border-radius: 18px;
+      box-shadow: 0 0 40px #2a0000;
+      max-width: 600px;  /* Reduced from 1100px */
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bechdel-title {
+      padding-top: 20px;
+      font-size: 2.5em;
+      letter-spacing: 2px;
+      color: #ff0000;
+      font-family: 'Creepster', 'Courier New', monospace;
+      text-shadow: 2px 2px 4px #660000;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .bechdel-donut-chart {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      min-height: 600px;
+      background: transparent;
+    }
+    .bechdel-donut-chart svg {
+      background: transparent;
+    }
+    .label-text {
+      fill: #ff0000;
+      font-size: 22px;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+    }
+    .polyline {
+      stroke: white;
+      stroke-width: 2px;
+      fill: none;
+      opacity: 0.7;
+    }
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .dashboard-container, .viz-svg-container, .bechdel-donut-container {
+        width: 99vw;
+        max-width: 99vw;
+        padding: 0;
+      }
+      .viz-svg-container, .bechdel-donut-chart {
+        padding: 0;
+      }
+    }
+    @media (max-width: 700px) {
+      .viz-svg-container, .bechdel-donut-chart {
+        width: 100vw;
+        min-width: 0;
+        border-radius: 0;
+      }
+      .dashboard-container, .bechdel-donut-container {
+        border-radius: 0;
+        padding: 0;
+      }
+    }
+    #genre-select {
+      padding: 8px;
+      background-color: #333;
+      color: var(--accent2);
+      border: 1px solid #666;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    } 
+    #decade-select {
+      padding: 8px;
+      background-color: #333;
+      color: var(--accent2);
+      border: 1px solid #666;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+    #chart svg {
+      border-radius: 12px;
+      box-shadow: 0 0 18px #5c2a2a;
+      background-color: #110000;
+    }
+    .bubble {
+      stroke: #fff;
+      stroke-width: 1.5px;
+      opacity: 0.8;
+    }
+    .bubble:hover {
+      stroke: #ff0000;
+      stroke-width: 2px;
+      opacity: 1;
+    }
+    .axis path,
+    .axis line {
+      fill: none;
+      stroke: #666;
+      shape-rendering: crispEdges;
+    }
+    .axis text {
+      font-size: 11px;
+      fill: var(--accent2);
+    }
+    .grid line {
+      stroke: #333;
+      stroke-dasharray: 3,3;
+    }
+    .axis-label {
+      fill: var(--label) !important;
+      font-family: 'Courier New', monospace;
+    }
+    .legend-container {
+      margin-top: 10px;
+      color: var(--accent2);
+      font-family: 'Courier New', monospace;
+    }
+    .legend-item {
+      display: inline-block;
+      margin: 0 10px;
+      font-size: 12px;
+    }
+    .legend-color {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Scroll Rope Styles */
+    .scroll-rope {
+      position: fixed;
+      left: 20px;
+      top: 100px;
+      height: 600px;
+      width: 2px;
+      background: #000000;
+      z-index: 2001;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .scroll-rope.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .rope-knot {
+      position: absolute;
+      left: -9px;
+      width: 20px;
+      height: 20px;
+      background: #8a0303;
+      border-radius: 50%;
+      border: 2px solid #ff0000;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .rope-knot.active {
+      width: 30px;
+      height: 30px;
+      left: -14px;
+      background: #ff0000;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    .rope-knot:hover {
+      background: #ff0000;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    .rope-knot::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    .rope-knot.active::after {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Killer Character Styles */
+    .killer-character {
+      position: fixed;
+      left: 50px;
+      top: 100px;
+      width: 100px;
+      height: 100px;
+      background-image: url('killer.gif');
+      background-size: contain;
+      background-repeat: no-repeat;
+      z-index: 2002;
+      transition: all 0.5s ease;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .killer-character.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .killer-character::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, rgba(255,0,0,0.8) 0%, rgba(255,0,0,0) 70%);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    /* Killer Text Box Styles */
+    .killer-text {
+      position: fixed;
+      left: 160px;
+      width: 200px;
+      padding: 10px;
+      background: rgba(10, 0, 0, 0.95);
+      border: 1px solid #ff0000;
+      border-radius: 4px;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      z-index: 2003;
+      transition: top 0.5s ease;
+      pointer-events: none;
+      box-shadow: 0 0 15px #ff0000;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .killer-text.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .killer-text::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-right: 10px solid #ff0000;
+    }
+
+    /* Title Screen Styles */
+    .title-screen {
+      width: 100%;
+      min-height: 100vh;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .title-text {
+      color: #ff0000;
+      font-family: 'Creepster', 'Courier New', monospace;
+      text-align: center;
+      text-shadow: 0 0 20px #ff0000;
+    }
+
+    .title-text h1 {
+      font-size: 5rem;
+      margin: 0;
+      letter-spacing: 5px;
+    }
+
+    .title-text h2 {
+      font-size: 2rem;
+      margin: 20px 0;
+      color: #d9a3a3;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 350px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #d9a3a3;
+      font-family: 'Courier New', monospace;
+      font-size: 1.2rem;
+      text-align: center;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.5;
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 20px #ff0000;
+      }
+      20%, 24%, 55% {
+        text-shadow: 0 0 10px #ff0000;
+      }
+    }
+
+    /* Introduction Section Styles */
+    .introduction {
+      width: 100%;
+      max-width: 900px;
+      height: 600px;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: #110000;
+      border-radius: 12px;
+      box-shadow: 0 0 18px #5c2a2a;
+      color: var(--accent2);
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .introduction h2 {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent);
+      font-size: 50px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .introduction p {
+      color: #fff ;
+      font-size: 25px;
+    }
+
+    /* Acts Section Styles */
+    .act {
+      width: 900px;
+      height: 600px;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: #110000;
+      border-radius: 12px;
+      box-shadow: 0 0 18px #5c2a2a;
+      color: var(--accent2);
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Acts Section Styles */
+    .act h1 {
+      color: #fff;
+      text-shadow: 0 0 12px #ececec;;
+      font-size: 4em;
+    }
+
+    .act h2 {
+      font-size: 2em;
+    }
+
+        /* Acts Section Styles */
+    .act p {
+      color: #fff;
+      text-shadow: 0 0 12px #ececec;;
+      font-size: 1.5em;
+    }
+
+    .theater-seats-fixed {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      z-index: 2000;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .theater-seats-fixed img {
+      width: 100%;
+      height: 200px;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .theater-curtains-fixed {
+      position: fixed;
+      top: 0;
+     
+      height: 1000px;
+      z-index: 2000;
+      pointer-events: none;
+      display: flex;
+      
+      align-items: flex-start;
+    }
+
+    .theater-curtains-left {
+      justify-content: left;
+      left: 0;
+    }
+
+    .theater-curtains-right {
+      justify-content: right;
+      right: 0;
+    }
+
+    .theater-curtains-top {
+      justify-content: center;
+      left: 0;
+      width: 100%;
+    }
+
+    .theater-curtains-fixed img {
+      width: 55%;
+      height: 1000px;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .theater-curtains-top img {
+      width: 100%;
+    }
+
+    /* Kill Count Pie Chart Styles */
+    #kill-count-controls {
+      margin: 1em auto;
+      text-align: center;
+      color: var(--accent2);
+    }
+    #kill-count-controls input[type="range"] {
+      width: 300px;
+      background: transparent;
+      height: 8px;
+    }
+    #kill-count-controls input[type="range"]::-webkit-slider-runnable-track {
+      background: #444;
+      height: 8px;
+      border-radius: 4px;
+    }
+    #kill-count-controls input[type="range"]::-moz-range-track {
+      background: #444;
+      height: 8px;
+      border-radius: 4px;
+    }
+    #kill-count-controls input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: -4px;
+      cursor: pointer;
+    }
+    #kill-count-controls input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    #kill-count-controls button {
+      margin-left: 0.5em;
+      padding: 0.3em 0.6em;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+    }
+    #kill-count-controls button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #kill-count-pie text {
+      fill: var(--label);
+      font-family: 'Courier New', monospace;
+    }
+
+    /* VADER Sentiment Analysis Styles */
+    #vader-viz-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+      background: var(--panel-bg);
+      border-radius: 18px;
+      box-shadow: 0 0 40px #2a0000;
+    }
+
+    #vader-viz-container h2 {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent);
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #vader-viz-container .control-panel {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    #vader-viz-container button {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      transition: all 0.3s ease;
+    }
+
+    #vader-viz-container button:hover {
+      background: var(--accent);
+      color: var(--main-bg);
+    }
+
+    #vader-viz-container button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #vader-viz-container .loading {
+      text-align: center;
+      color: var(--accent2);
+      font-style: italic;
+      margin: 20px 0;
+    }
+
+    #vader-viz-container .insights {
+      margin-top: 30px;
+      padding: 20px;
+      background: #110000;
+      border-radius: 12px;
+      box-shadow: 0 0 18px #5c2a2a;
+    }
+
+    #vader-viz-container .insight-point {
+      margin-bottom: 20px;
+    }
+
+    #vader-viz-container .insight-point h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    #vader-viz-container .insight-point p {
+      color: var(--accent2);
+      line-height: 1.6;
+    }
+
+    #vader-viz-container .axis text {
+      fill: var(--axis);
+      font-size: 12px;
+    }
+
+    #vader-viz-container .axis path,
+    #vader-viz-container .axis line {
+      stroke: var(--axis);
+    }
+
+    #vader-viz-container .axis-label {
+      fill: var(--label);
+      font-size: 14px;
+    }
+
+    /* Movie Timeline Styles */
+    .timeline-container {
+      width: 800px;
+      height: 800px;
+      position: relative;
+      margin: 60px auto;
+      overflow: visible;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .timeline-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .timeline-circle {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #333;
+      border-radius: 50%;
+      position: absolute;
+      background: #110000;
+    }
+
+    .year {
+      position: absolute;
+      transform-origin: center;
+      width: auto;
+      height: auto;
+      text-align: center;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 2;
+    }
+
+    .year:hover {
+      color: #ff0000;
+    }
+
+    .year.highlight {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .year-dot {
+      width: 18px;
+      height: 18px;
+      background-color: #333;
+      border-radius: 50%;
+      margin: 5px auto;
+      position: relative;
+      z-index: 1;
+      border: 1px solid #333;
+    }
+
+    .year.highlight .year-dot {
+      background-color: #ff0000;
+      border: 1px solid #ff0000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .year:hover .year-dot {
+      background-color: #ff0000;
+      opacity: 0.7;
+    }
+
+    .movie-info {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 350px;
+      min-height: 400px;
+      background: #110000;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #333;
+      z-index: 10;
+    }
+
+    .movie-info h2 {
+      color: #ff0000;
+      margin-top: 15px;
+      font-size: 22px;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    .movie-poster {
+      width: 160px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    }
+
+    .movie-details {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ffffff;
+      margin-top: 15px;
+      padding: 0 10px;
+    }
+
+    .movie-rating {
+      display: inline-block;
+      background: #110000;
+      color: #ff0000;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 15px;
+      border: 1px solid #ff0000;
+      text-shadow: 0 0 5px #ff0000;
+    }
+
+    .fade-in {
+      animation: fadeInImproved 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+
+    @keyframes fadeInImproved {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    /* Fin Section Styles */
+    .fin {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 60px;
+      margin-bottom: 60px;
+      font-family: 'Courier New', monospace;
+      font-size: 4em;
+      color: #ff0000;
+      text-shadow: 0 0 20px #ff0000;
+      animation: flicker 3s infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Title Screen -->
+  <div class="title-screen" id="titleScreen">
+    <div class="title-text">
+      <h1>LIGHTS! CAMERA! IMPACT!</h1>
+      <h2>How cinema has evolved in violence, genre, gender, and global influence <br> and what that says about our changing world.</h2>
+    </div>
+    <div class="scroll-hint">Scroll to Enter, If You Dare</div>
+  </div>
+
+  <!-- Movie Theater Seats Fixed at Bottom -->
+  <div class="theater-seats-fixed">
+    <img src="theater-seats.png" alt="Movie Theater Seats" />
+  </div>
+
+  <!-- Left Movie Theater Curtains-->
+  <div class="theater-curtains-fixed theater-curtains-left">
+    <img src="theater-curtains-left.png" alt="Movie Theater Seats" />
+  </div>
+
+  <!-- Right Movie Theater Curtains -->
+  <div class="theater-curtains-fixed theater-curtains-right">
+    <img src="theater-curtains-right.png" alt="Movie Theater Seats" />
+  </div>
+
+  <!-- Top Movie Theater Curtains -->
+  <div class="theater-curtains-fixed theater-curtains-top">
+    <img src="theater-curtains-top.png" alt="Movie Theater Seats" />
+  </div>
+  
+  <!-- Scroll Rope -->
+  <div class="scroll-rope" id="scrollRope"></div>
+  <div class="killer-character" id="killerCharacter"></div>
+  <div class="killer-text" id="killerText"></div>
+
+  <div class="dashboard-container">
+    <!-- Introduction Section -->
+    <section class="introduction" id="introduction">
+      <h2>Welcome</h2>
+      <p>Cinema is a mirror of society. It reflect our inner desires, passions, and beliefs. Through the screams, the laughs, and the tears, our true selves are revealed, and that is the scariest part of all.</p>
+    </section>
+
+    <section class="act" id="act-0">
+      <h1>ACT 0</h1>
+      <h2>A Changing Stage</h2>
+      <p>We begin with a panoramic look at the movie landscape. For decades, Drama reigned supreme, telling emotional human stories. But as we step into the 21st century, something shifts — a new kind of storytelling rises.</p>
+    </section>
+
+    <!-- Genre Popularity -->
+    <section class="viz-section">
+      <div class="viz-title">Genre Popularity Through the Decades</div>
+      <div class="viz-subtitle">Box office dominance by genre (adjusted for inflation)</div>
+      <div class="viz-svg-container">
+        <svg id="genre-chart" width="900" height="500"></svg>
+      </div>
+    </section>
+
+    <section class="act" id="act-1">
+      <h1>ACT 1</h1>
+      <h2>The Rise (and Fall) of Violence</h2>
+      <p>Our next step dives into the very fabric of what these movies show: violence. From Psycho (1960) to Saw (2004), we see a clear escalation.</p>
+    </section>
+
+    <!-- Average Kill Count by Decade -->
+    <section class="viz-section">
+      <div class="viz-title">Average Kill Count by Decade</div>
+      <div class="viz-subtitle" style="margin-bottom:0;">Length of drop represents max kill-count from the decade.</div>
+      <div class="viz-svg-container">
+        <svg id="killCountByDecade" width="900" height="400"></svg>
+      </div>
+    </section>
+
+    <!-- Movie Genres by Decade -->
+    <section class="viz-section">
+      <div class="viz-title">Movie Genres by Decade</div>
+      <div class="viz-svg-container">
+        <svg id="genreByDecade" width="900" height="400"></svg>
+      </div>
+    </section>
+
+    <section class="act" id="act-2">
+      <h1>ACT 2</h1>
+      <h2>How Fear Changed</h2>
+      <p>We now step into fear itself. Horror evolves not just through body count, but through technique.</p>
+    </section>
+
+    <!-- Horror Movie Trends -->
+    <section class="viz-section">
+      <div class="viz-title">Horror Movie Trends</div>
+      <div class="viz-subtitle">Evolution of Terror Through the Years</div>
+      <div class="viz-svg-container" style="flex-direction: row; justify-content: center; gap: 30px;">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <div class="chart-title">Jump Scares Through the Years</div>
+          <svg id="jumpscare-chart" width="420" height="400"></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <div class="chart-title">Body Count Through the Years</div>
+          <svg id="killcount-chart" width="420" height="400"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horror Movie Kill Map -->
+    <section class="viz-section">
+      <div class="viz-title flicker" style="font-size:2.2rem;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:2.2rem;margin-right:14px;">💀</span>
+        Horror Movie Kill Map
+        <span style="font-size:2.2rem;margin-left:14px;">💀</span>
+      </div>
+      <div class="viz-subtitle">Jump Scares vs Body Count</div>
+      <div class="viz-svg-container" style="background: #110000;">
+        <svg id="killmap-chart" width="900" height="500"></svg>
+      </div>
+    </section>
+
+    <section class="act" id="act-3">
+      <h1>ACT 3</h1>
+      <h2>Who Gets to Die? And Who Gets to Speak?</h2>
+      <p>Beneath all this violence lies a question: whose stories are we watching?</p>
+    </section>
+
+    <!-- Male vs Female Kill Count -->
+    <section class="viz-section">
+      <div class="viz-title">Male vs Female Kill Count</div>
+      <div class="viz-subtitle">Distribution of Victims by Gender Over Time</div>
+      <div class="viz-svg-container">
+        <div id="kill-count-controls" style="margin: 1em auto; text-align: center;">
+          <label>Year: <span id="yearLabel"></span></label><br/>
+          <input type="range" id="yearSlider" /><button id="playButton">Play</button><br/>
+          <label style="cursor: pointer;">
+            <input type="checkbox" id="totalCheckbox" />
+            Show total kills
+          </label>
+        </div>
+        <svg id="kill-count-pie" width="400" height="400"></svg>
+      </div>
+    </section>
+
+    <!-- Male vs Female Dialogue Ratio -->
+    <section class="viz-section">
+      <div class="viz-title">Male vs Female Dialogue Ratio Over Time</div>
+      <div class="viz-subtitle">Evolution of Gender Representation in Horror Films</div>
+      <div class="viz-svg-container">
+        <svg id="dialogue-chart" width="900" height="500"></svg>
+      </div>
+    </section>
+
+    <!-- Bechdel Test Donut Chart -->
+    <section class="viz-section">
+      <div class="viz-title">Bechdel Test Results</div>
+      <div class="viz-subtitle">Gender Representation in Horror Films</div>
+      <div class="viz-svg-container">
+        <svg id="bechdel-donut" width="600" height="400"></svg> 
+      </div>
+    </section>
+
+    <section class="act" id="act-4">
+      <h1>ACT 4</h1>
+      <h2>What Sells, What Sticks</h2>
+      <p>Now, we ask what resonates with audiences and critics.</p>
+    </section>
+
+    <!-- Box Office Revenue vs Ratings -->
+    <section class="viz-section">
+      <div class="viz-title">Box Office Revenue vs Ratings</div>
+      <div class="filters">
+        <div>
+          <label for="genre-select">Genre:</label>
+          <select id="genre-select">
+            <option value="all">All Genres</option>
+          </select>
+        </div>
+        <div>
+          <label for="decade-select">Decade:</label>
+          <select id="decade-select">
+            <option value="all">All Decades</option>
+            <option value="1980">1980s</option>
+            <option value="1990">1990s</option>
+            <option value="2000">2000s</option>
+            <option value="2010">2010s</option>
+          </select>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div id="legend" class="legend-container"></div>
+    </section>
+
+    <section class="act" id="act-5">
+      <h1>ACT 5</h1>
+      <h2>What Do Audiences Really Think?</h2>
+      <p>Words offer another view: what do reviews tell us about creative quality?</p>
+    </section>
+
+    <!-- VADER Sentiment Analysis -->
+    <section class="viz-section">
+      <div class="viz-title">Movie Genre & Keyword Sentiment Analysis</div>
+      <div class="viz-subtitle">VADER Sentiment Analysis of Movie Reviews</div>
+      <div class="viz-svg-container">
+        <h1 style="text-align:center; color:#eee; font-family:'Courier New', monospace; margin-top: 20px;">
+          Radial Skull Glyph-Based Visualization of VADER Sentiment Across Movie Genres
+        </h1>
+        <div class="tooltip" id="tooltip"></div>
+        <svg id="sentiment-skulls" width="1200" height="1000"></svg>
+      </div>
+    </section>
+
+    <section class="act" id="act-6">
+      <h1>ACT 6</h1>
+      <h2>What the World Allows</h2>
+      <p>Let's step outside the theater. What movies reach you depends on where you live.</p>
+    </section>
+
+    <!-- Global Censorship Map -->
+    <section class="viz-section">
+      <div class="viz-title">Global Censorship Levels</div>
+      <div class="viz-subtitle">Censorship Impact on Horror Films Worldwide</div>
+      <div class="viz-svg-container">
+        <div id="map"></div>
+        <div id="censorship-legend"></div>
+      </div>
+    </section>
+
+    <section class="act" id="act-7">
+      <h1>ACT 7</h1>
+      <h2>Moments That Changed Cinema</h2>
+      <p>We conclude with a cinematic timeline — a mix of milestones, revolutions, heartbreaks, and breakthroughs.</p>
+    </section>
+
+    <!-- Movie Timeline -->
+    <section class="viz-section">
+      <div class="viz-title">Movie Timeline</div>
+      <div class="viz-subtitle">Explore iconic films from 2000 to 2023</div>
+      <div class="viz-svg-container" style="background: #110000;">
+        <div class="timeline-container">
+          <div class="timeline-wrapper">
+            <div class="years-container">
+              <div class="timeline-circle"></div>
+              <div class="years"></div>
+            </div>
+          </div>
+          
+          <div class="movie-info fade-in">
+            <img class="movie-poster" alt="Movie Poster">
+            <h2>Movie Title (Year)</h2>
+            <div class="movie-details"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Title Screen Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const titleScreen = document.getElementById('titleScreen');
+      const scrollRope = document.getElementById('scrollRope');
+      const killer = document.getElementById('killerCharacter');
+      const killerText = document.getElementById('killerText');
+      let hasScrolled = false;
+
+      // Handle scroll events
+      window.addEventListener('scroll', function() {
+        const scrollPosition = window.scrollY;
+        const titleScreenHeight = window.innerHeight;
+        
+        if (scrollPosition > titleScreenHeight * 0.6) {
+          if (!hasScrolled) {
+            hasScrolled = true;
+            titleScreen.style.opacity = '0';
+            titleScreen.style.pointerEvents = 'none';
+            titleScreen.style.transition = 'opacity 1.5s ease';
+            
+            // Show rope, killer, and text box
+            setTimeout(() => {
+              scrollRope.classList.add('visible');
+              killer.classList.add('visible');
+              killerText.classList.add('visible');
+            }, 500);
+          }
+        } else if (hasScrolled && scrollPosition < titleScreenHeight * 0.3) {
+          // Hide rope, killer, and text box when scrolling back up
+          scrollRope.classList.remove('visible');
+          killer.classList.remove('visible');
+          killerText.classList.remove('visible');
+          titleScreen.style.opacity = '1';
+          titleScreen.style.pointerEvents = 'auto';
+          hasScrolled = false;
+        }
+      });
+    });
+
+    // Add scroll rope functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.introduction, .act');
+      const vizSections = document.querySelectorAll('.introduction, .act, .viz-section')
+      console.log(vizSections)
+      const rope = document.getElementById('scrollRope');
+      const killer = document.getElementById('killerCharacter');
+      const killerText = document.getElementById('killerText');
+      
+      // Create knots for each section
+      sections.forEach((section, index) => {
+        const knot = document.createElement('div');
+        knot.className = 'rope-knot';
+        knot.style.top = `${(index / (sections.length - 1)) * 100}%`;
+        knot.addEventListener('click', () => {
+          const sectionTop = section.offsetTop;
+          window.scrollTo({
+            top: sectionTop - 200,
+            behavior: 'smooth'
+          });
+        });
+        rope.appendChild(knot);
+      });
+
+      // Handle scroll events
+      function handleScroll() {
+        const scrollPosition = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        const ropeHeight = 600;
+        
+        sections.forEach((section, index) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          const sectionBottom = sectionTop + sectionHeight;
+          
+          const knot = rope.children[index];
+          
+          if (scrollPosition + windowHeight/2 >= sectionTop && 
+              scrollPosition + windowHeight/2 <= sectionBottom) {
+            knot.classList.add('active');
+            // Calculate killer position
+            const killerPosition = (ropeHeight / (sections.length - 1)) * index + 100;
+            killer.style.top = `${killerPosition - 50}px`;
+            killerText.style.top = `${killerPosition - 25}px`;
+          } else {
+            knot.classList.remove('active');
+          }
+        });
+
+        // Handle text content based on all sections including visualizations
+        vizSections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          const sectionBottom = sectionTop + sectionHeight;
+          
+          if (scrollPosition + windowHeight/2 >= sectionTop && 
+              scrollPosition + windowHeight/2 <= sectionBottom) {
+            
+            if (section.classList.contains('introduction')) {
+              const title = section.querySelector('h2').textContent;
+              const description = "Today I will guide you on a journey of shadows and stories... where each frame whispers secrets and every scene hides a truth darker than the last. Follow me ... if you dare.";
+              killerText.innerHTML = `<strong style="color:#ff0000">${title}</strong><br/>${description}`;
+            } else if (section.classList.contains('act')) {
+              const actNumber = section.querySelector('h1').textContent;
+              killerText.innerHTML = `<strong style="color:#ff0000">${actNumber}</strong><br/>${getActDescription(actNumber)}`;
+            } else if (section.classList.contains('viz-section')) {
+              const title = section.querySelector('.viz-title')?.textContent;
+              const subtitle = section.querySelector('.viz-subtitle')?.textContent || '';
+              killerText.innerHTML = `<strong style="color:#ff0000">${title}</strong><br/>${getVizDescription(title)}`;
+            }
+          }
+        });
+      }
+
+      function getActDescription(actNumber) {
+        const descriptions = {
+          'ACT 0': 'A Changing Stage',
+          'ACT 1': 'The Rise (and Fall) of Violence',
+          'ACT 2': 'How Fear Changed',
+          'ACT 3': 'Who Gets to Die? And Who Gets to Speak?',
+          'ACT 4': 'What Sells, What Sticks',
+          'ACT 5': 'What Do Audiences Really Think?',
+          'ACT 6': 'What the World Allows',
+          'ACT 7': 'Moments That Changed Cinema'
+        };
+        return descriptions[actNumber] || '';
+      }
+
+      function getVizDescription(title) {
+        const descriptions = {
+          'Genre Popularity Through the Decades': 'Horror, once a fringe genre, begins to challenge giants like Action and Drama. By 2020, it nearly matches Action in popularity. Why? What are these stories offering that others are not?',
+          'Average Kill Count by Decade': 'Kill counts soar through the 1980s to early 2000s, reflecting an era craving intensity and spectacle. Yet after that peak, we see a decline — perhaps a sign of genre maturity or cultural fatigue.',
+          'Movie Genres by Decade': 'Despite horror and thriller only representing ~10% of movies produced, their contribution to total on-screen death is disproportionately large. Drama quietly fades while action and thriller take center stage. The very taste of audiences begins to shift — from quiet introspection to explosive impact.',
+          'Horror Movie Trends': 'Jump scares explode in frequency post-1980, a clear shift in how fear is delivered — quick, visceral, loud. Yet most horror films still keep body counts low. Suspense, not slaughter, dominates.',
+          'Horror Movie Kill Map': 'Movies like Blade break the mold with high kills but little scare, while others rely on tension, not gore. A genre of contrast emerges: loud vs. quiet horror.',
+          'Male vs Female Kill Count': 'Men overwhelmingly die on screen, but the 1980s see a rise in female deaths — an era of slasher films with female victims and "final girls."',
+          'Male vs Female Dialogue Ratio Over Time': 'Even off the battlefield, men dominate — in dialogue. Male characters have more lines every decade, even into the 2000s. Female voices grow, but slowly, with change happening more through token gestures than equal narratives.',
+          'Bechdel Test Results': 'More than 4 in 10 films still fail the Bechdel Test — a basic check for female presence and relevance. Despite visual diversity, script and narrative ownership remain unequal. Progress is real, but incomplete.',
+          "Box Office Revenue vs Ratings": "Blockbusters dont always win critical acclaim, and highly rated films don't always break the bank. Horror movies often land below in both, yet persist. Animated and fantasy films dominate high revenue/high rating zones — broad appeal, visual flair, safe themes.",
+          'Movie Genre & Keyword Sentiment Analysis': 'Acting earns consistent praise. But genres like Sci-Fi and Horror struggle with screenplay and direction — signs of visual storytelling dominating over depth. Comedy wins in charm, but not in structure. The audience, it seems, craves heart and clarity more than just effects.',
+          "Global Censorship Levels": "Some regions silence dissent with tight media control — China, North Korea, Eritrea. Others let creativity flourish — Finland, Norway, Canada. Yet even in democracies like the U.S. and India, debates about free expression continue. Censorship isn't binary — it's political, cultural, and evolving.",
+          "Movie Timeline": 'From Gladiator to Get Out to Parasite, we trace how cinema responds to — and shapes — culture. Horror reflects fear, Sci-Fi reflects hope and anxiety, dramas reflect society. Representation, diversity, innovation, and spectacle all find their moments in time.'
+        };
+        return descriptions[title?.trim()] || '';
+      }
+
+      window.addEventListener('scroll', handleScroll);
+      handleScroll(); 
+    });
+
+    // MALE VS FEMALE DIALOGUE
+    (function() {
+      const margin = {top: 70, right: 150, bottom: 100, left: 100};
+      const width = 900 - margin.left - margin.right;
+      const height = 500 - margin.top - margin.bottom;
+      
+      const svg = d3.select("#dialogue-chart")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      d3.csv("data/dmf_linecounts.csv").then(function(data) {
+        // Parse data
+        data.forEach(d => {
+          d.Decade = d.Decade;
+          d.Male = +d["Male Dialogue Lines"];
+          d.Female = +d["Female Dialogue Lines"];
+        });
+
+        const subgroups = ["Male", "Female"];
+
+        const x = d3.scaleBand()
+          .domain(data.map(d => d.Decade))
+          .range([0, width])
+          .padding(0.2);
+
+        const y = d3.scaleLinear()
+          .domain([0, d3.max(data, d => d.Male + d.Female)]).nice()
+          .range([height, 0]);
+
+        const color = d3.scaleOrdinal()
+          .domain(subgroups)
+          .range(["#b30000", "#ff4d4d"]);
+
+        // Stack the data
+        const stackedData = d3.stack()
+          .keys(subgroups)
+          (data);
+
+        // Draw bars
+        svg.append("g")
+          .selectAll("g")
+          .data(stackedData)
+          .join("g")
+            .attr("fill", d => color(d.key))
+          .selectAll("rect")
+          .data(d => d)
+          .join("rect")
+            .attr("x", d => x(d.data.Decade))
+            .attr("y", height)
+            .attr("height", 0)
+            .attr("width", x.bandwidth())
+          .transition()
+            .duration(1500)
+            .ease(d3.easeBounceOut)
+            .attr("y", d => y(d[1]))
+            .attr("height", d => y(d[0]) - y(d[1]));
+
+        // Add X axis
+        svg.append("g")
+          .attr("transform", `translate(0,${height})`)
+          .attr("class", "axis")
+          .call(d3.axisBottom(x));
+
+        // X axis Label
+        svg.append("text")
+          .attr("class", "label")
+          .attr("text-anchor", "middle")
+          .attr("x", width / 2)
+          .attr("y", height + 50)
+          .text("Decade");
+
+        // Add Y axis
+        svg.append("g")
+          .attr("class", "axis")
+          .call(d3.axisLeft(y));
+
+        // Y axis Label
+        svg.append("text")
+          .attr("class", "label")
+          .attr("text-anchor", "middle")
+          .attr("transform", `rotate(-90)`)
+          .attr("x", -(height / 2))
+          .attr("y", -60)
+          .text("Dialogue Lines");
+
+        // Legend
+        const legend = svg.append("g")
+          .attr("transform", `translate(${width + 20}, 0)`);
+
+        const legendItems = ["Male", "Female"];
+
+        legend.selectAll("rect")
+          .data(legendItems)
+          .enter()
+          .append("rect")
+            .attr("x", 0)
+            .attr("y", (d,i) => i*30)
+            .attr("width", 20)
+            .attr("height", 20)
+            .attr("fill", d => color(d))
+            .style("stroke", "white");
+
+        legend.selectAll("text")
+          .data(legendItems)
+          .enter()
+          .append("text")
+            .attr("x", 30)
+            .attr("y", (d,i) => i*30 + 15)
+            .attr("class", "legend")
+            .text(d => d);
+      });
+    })();
+
+    // BECHDEL TEST DONUT CHART
+    (function() {
+      const width = 600;
+      const height = 400;
+      const radius = 120; 
+      const svg = d3.select("#bechdel-donut")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", `translate(${width / 2}, ${height / 2})`);
+
+      d3.csv("data/bechdel_pass_fail_by_genre.csv").then(data => {
+        let totals = { Passed: 0, Failed: 0 };
+        data.forEach(d => {
+          totals.Passed += +d.Passed;
+          totals.Failed += +d.Failed;
+        });
+
+        const color = d3.scaleOrdinal()
+          .domain(["Passed", "Failed"])
+          .range(["#ff4444", "#bb0000"]);
+
+        const pie = d3.pie()
+          .value(d => d[1])
+          .sort(null);
+
+        const data_ready = pie(Object.entries(totals));
+
+        const arc = d3.arc()
+          .innerRadius(radius * 0.5)
+          .outerRadius(radius * 0.8);
+
+        const outerArc = d3.arc()
+          .innerRadius(radius * 1.1)  
+          .outerRadius(radius * 1.1);
+
+        svg
+          .selectAll('path')
+          .data(data_ready)
+          .join('path')
+          .attr('fill', d => color(d.data[0]))
+          .attr('stroke', 'black')
+          .style('stroke-width', '2px')
+          .style('filter', 'drop-shadow(0px 0px 5px red)')
+          .transition()
+          .duration(1500)
+          .attrTween('d', function(d) {
+            const i = d3.interpolate(d.startAngle, d.endAngle);
+            return function(t) {
+              d.endAngle = i(t);
+              return arc(d);
+            };
+          });
+
+        svg
+          .selectAll('polyline')
+          .data(data_ready)
+          .join('polyline')
+          .attr('class', 'polyline')
+          .attr('points', d => {
+            const posA = arc.centroid(d);
+            const posB = outerArc.centroid(d);
+            const posC = outerArc.centroid(d);
+            const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2;
+            posC[0] = radius * 1.1 * (midAngle < Math.PI ? 1 : -1);
+            return [posA, posB, posC];
+          });
+
+        svg
+          .selectAll('text')
+          .data(data_ready)
+          .join('text')
+          .text(d => d.data[0] + "(" + d.data[1] + ")")
+          .attr('transform', function(d) {
+            const pos = outerArc.centroid(d);
+            const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2;
+            pos[0] = radius * 1.1 * (midAngle < Math.PI ? 1 : -1);  
+            return `translate(${pos})`;
+          })
+          .attr('dy', '0.35em')
+          .style('text-anchor', function(d) {
+            const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2;
+            return (midAngle < Math.PI ? 'start' : 'end');
+          })
+          .attr('class', 'label-text');
+      });
+    })();
+
+    // GENRE POPULARITY CHART
+    (function() {
+      const margin = {top: 50, right: 100, bottom: 70, left: 60};
+      const width = 900 - margin.left - margin.right;
+      const height = 500 - margin.top - margin.bottom;
+
+      const svg = d3.select("#genre-chart")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const x = d3.scaleLinear().domain([1945, 2025]).range([0, width]);
+      const y = d3.scaleLinear().domain([0, 60]).range([height, 0]);
+
+      const xAxis = d3.axisBottom(x)
+        .tickFormat(d3.format("d"))
+        .tickValues([1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]);
+      const yAxis = d3.axisLeft(y);
+
+      svg.append("g")
+        .attr("class", "axis")
+        .attr("transform", `translate(0,${height})`)
+        .call(xAxis);
+
+      svg.append("g")
+        .attr("class", "axis")
+        .call(yAxis);
+
+      svg.append("text")
+        .attr("transform", `translate(${width/2},${height + margin.bottom - 10})`)
+        .style("text-anchor", "middle")
+        .attr("class", "label")
+        .text("Year");
+
+      svg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("y", -margin.left + 15)
+        .attr("x", -height/2)
+        .style("text-anchor", "middle")
+        .attr("class", "label")
+        .text("Market Share (%)");
+
+      const line = d3.line()
+        .x(d => x(d.year))
+        .y(d => y(d.value));
+
+      const genres = ["horror", "action", "drama"];
+      const colorScale = d3.scaleOrdinal()
+        .domain(genres)
+        .range(["#ff0000", "#f2ff00", "#00a1ff"]);
+
+      d3.csv("data/genre.csv").then(function(csvData) {
+        const genreData = csvData.map(d => ({
+          year: +d.Decade,
+          horror: +d["Horror(%)"],
+          action: +d["Action(%)"],
+          drama: +d["Drama(%)"]
+        }));
+
+        genreData.sort((a, b) => a.year - b.year);
+
+        const lines = {};
+        genres.forEach(genre => {
+          const data = genreData.map(d => ({year: d.year, value: d[genre]}));
+          lines[genre] = svg.append("path")
+            .datum(data)
+            .attr("class", `genre-line genre-${genre}`)
+            .attr("d", line)
+            .attr("fill", "none")
+            .attr("stroke", colorScale(genre))
+            .attr("stroke-width", 4)
+            .attr("stroke-dasharray", function() { return this.getTotalLength(); })
+            .attr("stroke-dashoffset", function() { return this.getTotalLength(); });
+        });
+
+        const events = [
+          { year: 1968, label: "MPAA Rating" },
+          { year: 1980, label: "Action Boom" },
+          { year: 2001, label: "9/11 Attacks" },
+          { year: 2020, label: "COVID Pandemic" }
+        ];
+        events.forEach(event => {
+          svg.append("line")
+            .attr("x1", x(event.year))
+            .attr("x2", x(event.year))
+            .attr("y1", 0)
+            .attr("y2", height)
+            .attr("stroke", "#fff")
+            .attr("stroke-width", 2)
+            .attr("stroke-dasharray", "6,6");
+          svg.append("text")
+            .attr("x", x(event.year))
+            .attr("y", -15)
+            .attr("text-anchor", "middle")
+            .style("fill", "#fff")
+            .style("font-size", "12px")
+            .text(event.label);
+        });
+
+        const legend = svg.selectAll(".legend")
+          .data(genres)
+          .enter().append("g")
+          .attr("class", "legend")
+          .attr("transform", (d,i) => `translate(${width + 20},${i * 22})`);
+        legend.append("rect")
+          .attr("width", 18)
+          .attr("height", 18)
+          .attr("fill", colorScale);
+
+        legend.append("text")
+          .attr("x", 25)
+          .attr("y", 13)
+          .style("fill", "#fff")
+          .text(d => d.charAt(0).toUpperCase() + d.slice(1));
+
+        function animateLines() {
+          genres.forEach(genre => {
+            lines[genre]
+              .attr("stroke-dashoffset", function() { return this.getTotalLength(); })
+              .transition()
+              .duration(3000)
+              .ease(d3.easeLinear)
+              .attr("stroke-dashoffset", 0)
+              .on("end", function() {
+                setTimeout(() => { animateLines(); }, 3000);
+              });
+          });
+        }
+        animateLines();
+      });
+    })();
+
+    // HORROR MOVIE TRENDS CHARTS
+    (function() {
+      const margin = {top: 30, right: 30, bottom: 60, left: 60};
+      const width = 420 - margin.left - margin.right;
+      const height = 400 - margin.top - margin.bottom;
+
+      d3.csv("data/dataset.csv").then(function(data) {
+        data.forEach(d => {
+          d["Year"] = +d["Year"];
+          d["Jump Count"] = +d["Jump Count"];
+          d["Kill Count"] = +d["Kill Count"];
+        });
+        data.sort((a, b) => a["Year"] - b["Year"]);
+
+        const yearExtent = d3.extent(data, d => d["Year"]);
+        const x = d3.scaleLinear()
+          .domain([yearExtent[0] - 1, yearExtent[1] + 1])
+          .range([0, width]);
+
+        // JUMP SCARE CHART
+        const jumpscareSvg = d3.select("#jumpscare-chart")
+          .attr("width", width + margin.left + margin.right)
+          .attr("height", height + margin.top + margin.bottom)
+          .append("g")
+          .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        const jumpscareY = d3.scaleLinear()
+          .domain([0, d3.max(data, d => d["Jump Count"]) * 1.1])
+          .range([height, 0]);
+
+        jumpscareSvg.append("g")
+          .attr("class", "axis")
+          .attr("transform", `translate(0,${height})`)
+          .call(d3.axisBottom(x).tickFormat(d3.format("d")));
+        jumpscareSvg.append("g")
+          .attr("class", "axis")
+          .call(d3.axisLeft(jumpscareY));
+
+        jumpscareSvg.append("text")
+          .attr("class", "label")
+          .attr("x", width/2)
+          .attr("y", height + 45)
+          .attr("text-anchor", "middle")
+          .text("YEAR");
+        jumpscareSvg.append("text")
+          .attr("class", "label")
+          .attr("transform", "rotate(-90)")
+          .attr("x", -height/2)
+          .attr("y", -45)
+          .attr("text-anchor", "middle")
+          .text("JUMP SCARES");
+
+        // KILL COUNT CHART
+        const killcountSvg = d3.select("#killcount-chart")
+          .attr("width", width + margin.left + margin.right)
+          .attr("height", height + margin.top + margin.bottom)
+          .append("g")
+          .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        const killcountY = d3.scaleLinear()
+          .domain([0, d3.max(data, d => d["Kill Count"]) * 1.1])
+          .range([height, 0]);
+
+        killcountSvg.append("g")
+          .attr("class", "axis")
+          .attr("transform", `translate(0,${height})`)
+          .call(d3.axisBottom(x).tickFormat(d3.format("d")));
+        killcountSvg.append("g")
+          .attr("class", "axis")
+          .call(d3.axisLeft(killcountY));
+
+        killcountSvg.append("text")
+          .attr("class", "label")
+          .attr("x", width/2)
+          .attr("y", height + 45)
+          .attr("text-anchor", "middle")
+          .text("YEAR");
+        killcountSvg.append("text")
+          .attr("class", "label")
+          .attr("transform", "rotate(-90)")
+          .attr("x", -height/2)
+          .attr("y", -45)
+          .attr("text-anchor", "middle")
+          .text("KILL COUNT");
+
+        const tooltip = d3.select("body").append("div")
+          .attr("class", "tooltip")
+          .style("opacity", 0);
+
+        // Jump Scare Points
+        jumpscareSvg.selectAll(".point")
+          .data(data)
+          .enter()
+          .append("circle")
+          .attr("class", "point")
+          .attr("cx", d => x(d["Year"]))
+          .attr("cy", d => jumpscareY(d["Jump Count"]))
+          .attr("r", 5)
+          .attr("fill", "#d93a3a")
+          .on("mouseover", function(event, d) {
+            d3.select(this).attr("r", 7);
+            showTooltip(event, d);
+          })
+          .on("mouseout", function() {
+            d3.select(this).attr("r", 5);
+            hideTooltip();
+          });
+
+        // Kill Count Points
+        killcountSvg.selectAll(".point")
+          .data(data)
+          .enter()
+          .append("circle")
+          .attr("class", "point")
+          .attr("cx", d => x(d["Year"]))
+          .attr("cy", d => killcountY(d["Kill Count"]))
+          .attr("r", "5")
+          .attr("fill", "#d93a3a")
+          .on("mouseover", function(event, d) {
+            const baseSize = d["Kill Count"] >= 21 ? 8 : d["Kill Count"] >= 6 ? 5 : 3;
+            d3.select(this).attr("r",10);
+            showTooltip(event, d);
+          })
+          .on("mouseout", function(d) {
+            const baseSize = d["Kill Count"] >= 21 ? 8 : d["Kill Count"] >= 6 ? 5 : 3;
+            d3.select(this).attr("r", 5);
+            hideTooltip();
+          });
+
+        function showTooltip(event, d) {
+          tooltip.transition()
+            .duration(200)
+            .style("opacity", 0.9);
+          tooltip.html(`
+            <div style="color:#ff0000;font-weight:bold;margin-bottom:5px;">${d["Movie Name"]} (${d["Year"]})</div>
+            <div><span style="color:#d9a3a3;">Director:</span> ${d["Director"]}</div>
+            <div><span style="color:#d9a3a3;">Jump Scares:</span> ${d["Jump Count"]}</div>
+            <div><span style="color:#ff0000;">Kills:</span> ${d["Kill Count"]}</div>
+          `)
+          .style("left", (event.pageX + 15) + "px")
+          .style("top", (event.pageY - 28) + "px");
+        }
+        function hideTooltip() {
+          tooltip.transition()
+            .duration(500)
+            .style("opacity", 0);
+        }
+
+        addTrendLine(jumpscareSvg, data, x, jumpscareY, "Jump Count", "#d93a3a");
+        addTrendLine(killcountSvg, data, x, killcountY, "Kill Count", "#ff0000");
+
+        function addTrendLine(svg, data, xScale, yScale, metric, color) {
+          const line = d3.line()
+            .x(d => xScale(d["Year"]))
+            .y(d => yScale(d[metric]))
+            .curve(d3.curveCatmullRom.alpha(0.5));
+          svg.append("path")
+            .datum(data)
+            .attr("class", "trend-line")
+            .attr("d", line)
+            .attr("fill", "none")
+            .attr("stroke", color)
+            .attr("stroke-width", 1.5)
+            .attr("opacity", 0.5);
+        }
+
+        // KILL MAP (SCATTERPLOT)
+        renderKillMap(data);
+
+        function renderKillMap(data) {
+          d3.select("#killmap-chart").selectAll("*").remove();
+          const kmargin = {top: 40, right: 60, bottom: 80, left: 80};
+          const kwidth = 900 - kmargin.left - kmargin.right;
+          const kheight = 500 - kmargin.top - kmargin.bottom;
+
+          const svg = d3.select("#killmap-chart")
+            .attr("width", kwidth + kmargin.left + kmargin.right)
+            .attr("height", kheight + kmargin.top + kmargin.bottom)
+            .append("g")
+            .attr("transform", `translate(${kmargin.left},${kmargin.top})`);
+
+          svg.append("rect")
+            .attr("width", kwidth)
+            .attr("height", kheight)
+            .attr("fill", "#110000");
+
+          const x = d3.scaleLinear()
+            .domain([0, d3.max(data, d => d["Jump Count"]) * 1.1])
+            .range([0, kwidth]);
+          const y = d3.scaleLinear()
+            .domain([0, 100])
+            .range([kheight, 0]);
+
+          svg.append("g")
+            .attr("class", "axis")
+            .attr("transform", `translate(0,${kheight})`)
+            .call(d3.axisBottom(x).tickSizeOuter(0));
+          svg.append("g")
+            .attr("class", "axis")
+            .call(d3.axisLeft(y).tickSizeOuter(0));
+
+          svg.append("text")
+            .attr("class", "label")
+            .attr("x", kwidth/2)
+            .attr("y", kheight + kmargin.bottom - 20)
+            .attr("text-anchor", "middle")
+            .text("NUMBER OF JUMP SCARES");
+          svg.append("text")
+            .attr("class", "label")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -kheight/2)
+            .attr("y", -kmargin.left + 45)
+            .attr("text-anchor", "middle")
+            .text("BODY COUNT");
+
+          let killmapTooltip = d3.select("body").select(".killmap-tooltip");
+          if (killmapTooltip.empty()) {
+            killmapTooltip = d3.select("body").append("div")
+              .attr("class", "killmap-tooltip")
+              .style("opacity", 0);
+          }
+
+          const skulls = svg.selectAll(".skull")
+            .data(data)
+            .enter()
+            .append("text")
+            .attr("class", "skull")
+            .text("💀")
+            .attr("x", kwidth/2)
+            .attr("y", kheight/2)
+            .attr("font-size", "0px")
+            .attr("fill", "#d9a3a3")
+            .attr("opacity", 0.8)
+            .transition()
+            .delay((d, i) => i * 30)
+            .duration(1000)
+            .attr("x", d => x(d["Jump Count"]))
+            .attr("y", d => y(d["Kill Count"]))
+            .attr("font-size", "15px") 
+            .attr("fill", d => {
+              if (d["Kill Count"] >= 36) return "#ff0000";
+              if (d["Kill Count"] >= 5) return "#d93a3a";
+              return "#d9a3a3";
+            });
+
+          const defs = svg.append("defs");
+          const glowFilter = defs.append("filter")
+            .attr("id", "glow")
+            .attr("width", "150%")
+            .attr("height", "150%");
+          glowFilter.append("feGaussianBlur")
+            .attr("stdDeviation", "1.5")
+            .attr("result", "blur");
+          glowFilter.append("feComposite")
+            .attr("in", "SourceGraphic")
+            .attr("in2", "blur")
+            .attr("operator", "over");
+          svg.selectAll(".skull").attr("filter", "url(#glow)");
+
+          svg.selectAll(".skull")
+            .on("mouseover", function(event, d) {
+              d3.select(this)
+                .attr("stroke", "#fff")
+                .attr("stroke-width", "0.5px")
+                .attr("font-size", "37px"); 
+              killmapTooltip.transition()
+                .duration(200)
+                .style("opacity", 0.95);
+              killmapTooltip.html(`
+                <div style="color:#ff0000;font-weight:bold;margin-bottom:5px;">${d["Movie Name"]}</div>
+                <div><span style="color:#d9a3a3;">Director:</span> ${d["Director"]}</div>
+                <div><span style="color:#d9a3a3;">Year:</span> ${d["Year"]}</div>
+                <div><span style="color:#d9a3a3;">Jump Scares:</span> ${d["Jump Count"]}</div>
+                <div><span style="color:#ff0000;font-weight:bold;">Kills:</span> ${d["Kill Count"]}</div>
+              `)
+              .style("left", (event.pageX + 15) + "px")
+              .style("top", (event.pageY - 28) + "px");
+            })
+            .on("mouseout", function(d) {
+              d3.select(this)
+                .attr("stroke", "none")
+                .attr("font-size", "15px");  
+              killmapTooltip.transition()
+                .duration(500)
+                .style("opacity", 0);
+            });
+        }
+      });
+    })();
+
+    // KILL COUNT BY DECADE
+    (function() {
+      const margin = {top: 30, right: 30, bottom: 60, left: 80};
+      const width = 900 - margin.left - margin.right;
+      const height = 400 - margin.top - margin.bottom;
+
+      const svg = d3.select("#killCountByDecade")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      d3.csv('data/filmdeathcounts.csv').then(function(data) {
+        const killCountByDecade = d3.rollups(
+          data,
+          v => {
+            const maxKillMovie = d3.max(v, d => +d['Body_Count']);
+            const movieWithMaxKills = v.find(d => +d['Body_Count'] === maxKillMovie);
+            return {
+              averageKills: d3.mean(v, d => +d['Body_Count']),
+              maxKills: maxKillMovie,
+              maxMovie: movieWithMaxKills ? movieWithMaxKills['Film'] : 'Unknown'
+            };
+          },
+          d => Math.floor(d.Year / 10) * 10
+        ).map(([decade, counts]) => ({
+          decade: new Date(decade, 0, 1),
+          averageKills: counts.averageKills,
+          maxKills: counts.maxKills,
+          maxMovie: counts.maxMovie
+        })).sort((a, b) => a.decade - b.decade);
+
+        var x = d3.scaleTime()
+          .domain(d3.extent(killCountByDecade, function(d) { return d.decade; }))
+          .range([ 0, width ]);
+        svg.append("g")
+          .attr("transform", "translate(0," + height + ")")
+          .attr("class", "axis")
+          .call(d3.axisBottom(x).ticks(8));
+
+        var y = d3.scaleLinear()
+          .domain([0, d3.max(killCountByDecade, function(d) { return d.averageKills; })])
+          .range([ height, 0 ]);
+        svg.append("g")
+          .attr("class", "axis")
+          .call(d3.axisLeft(y));
+
+        svg.append("text")
+          .attr("class", "label")
+          .attr("transform", `translate(${width/2}, ${height + 45})`)
+          .style("text-anchor", "middle")
+          .text("Decade");
+
+        svg.append("text")
+          .attr("class", "label")
+          .attr("transform", "rotate(-90)")
+          .attr("y", -60)
+          .attr("x", -(height / 2))
+          .attr("dy", "1em")
+          .style("text-anchor", "middle")
+          .text("Average Kill Count");
+
+        svg.append("path")
+          .datum(killCountByDecade)
+          .attr("fill", "none")
+          .attr("stroke", "red")
+          .attr("stroke-width", 2)
+          .attr("d", d3.line()
+            .x(function(d) { return x(d.decade) })
+            .y(function(d) { return y(d.averageKills) })
+          );
+
+        svg.append("g")
+          .selectAll("dot")
+          .data(killCountByDecade)
+          .join("circle")
+          .attr("cx", d => x(d.decade))
+          .attr("cy", d => y(d.averageKills))
+          .attr("r", 5)
+          .attr("fill", "red");
+
+        const bloodDrops = svg.append("g").attr("class", "blood-drops");
+
+        bloodDrops.selectAll("path")
+          .data(killCountByDecade)
+          .join("path")
+          .attr("d", d => {
+            const baseScale = 3;
+            const fixedWidth = 5;
+            const scale = d.maxKills / 100;
+            return `M 0 0 
+              C 0 ${2 * scale * baseScale} 
+              ${-fixedWidth} ${1 * scale * baseScale} 
+              ${-fixedWidth} ${4 * scale * baseScale} 
+              C ${-fixedWidth} ${5 * scale * baseScale} 
+              ${-fixedWidth/2} ${6 * scale * baseScale} 
+              0 ${6 * scale * baseScale} 
+              C ${fixedWidth/2} ${6 * scale * baseScale} 
+              ${fixedWidth} ${5 * scale * baseScale} 
+              ${fixedWidth} ${4 * scale * baseScale} 
+              C ${fixedWidth} ${1 * scale * baseScale} 
+              0 ${2 * scale * baseScale} 
+              0 0`;
+          })
+          .attr("fill", "red")
+          .attr("stroke", "none")
+          .attr("transform", d => `translate(${x(d.decade)},${y(d.averageKills) + 5})`)
+
+
+        const famousHorrorMovies = [
+          { year: 1960, title: "Psycho" },
+          { year: 1973, title: "The Exorcist" },
+          { year: 1980, title: "The Shining" },
+          { year: 1996, title: "Scream" },
+          { year: 2004, title: "Saw" }
+        ];
+        svg.append("g")
+          .selectAll("line")
+          .data(famousHorrorMovies)
+          .join("line")
+            .attr("x1", d => x(new Date(d.year, 0, 1)))
+            .attr("x2", d => x(new Date(d.year, 0, 1)))
+            .attr("y1", 0)
+            .attr("y2", height)
+            .attr("stroke", "white")
+            .attr("stroke-width", 1)
+            .attr("stroke-dasharray", "5,5");
+
+        svg.append("g")
+          .selectAll("text")
+          .data(famousHorrorMovies)
+          .join("text")
+            .attr("x", d => x(new Date(d.year, 0, 1)) + 5)
+            .attr("y", 15)
+            .text(d => d.title)
+            .style("font-size", "16px")
+            .style("fill", "white")
+            .attr("transform", d => `rotate(45, ${x(new Date(d.year, 0, 1)) + 5}, 15)`);
+      });
+    })();
+
+    // GENRE BY DECADE (STACKED BAR)
+    (function() {
+      const margin = {top: 30, right: 180, bottom: 60, left: 80},
+        width = 900 - margin.left - margin.right,
+        height = 400 - margin.top - margin.bottom;
+
+      const svg = d3.select("#genreByDecade")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+      d3.csv('data/genre_counts_by_decade.csv', function(d) {
+        return {
+          decade: new Date(d.Decade, 0, 1),
+          action: +d.Action,
+          comedy: +d.Comedy,
+          drama: +d.Drama,
+          fantasy: +d.Fantasy,
+          horror: +d.Horror,
+          mystery: +d.Mystery,
+          romance: +d.Romance,
+          thriller: +d.Thriller,
+          western: +d.Western
+        }
+      }).then(function(data) {
+        data = data.filter(d => d.decade.getFullYear() >= 1900 && d.decade.getFullYear() < 2020);
+        data.columns = ["decade", "horror", "thriller", "action", "comedy", "drama", "fantasy", "mystery", "romance", "western"];
+        const genres = data.columns.slice(1);
+
+        const color = d3.scaleOrdinal()
+          .domain(genres)
+          .range([d3.schemeTableau10[2], d3.schemeTableau10[1], d3.schemeTableau10[0], d3.schemeTableau10[3], d3.schemeTableau10[4], d3.schemeTableau10[5],
+            d3.schemeTableau10[6], d3.schemeTableau10[7], d3.schemeTableau10[8]]);
+
+        const x = d3.scaleTime()
+          .domain(d3.extent(data, d => d.decade))
+          .range([40, width - 40]);
+        const y = d3.scaleLinear()
+          .domain([0, 100])
+          .range([height, 0]);
+
+        const percentageData = data.map(d => {
+          const total = d3.sum(genres, genre => d[genre]);
+          const percentages = {};
+          genres.forEach(genre => {
+            percentages[genre] = (d[genre] / total) * 100;
+          });
+          return {
+            decade: d.decade,
+            ...percentages
+          };
+        });
+
+        const stackedData = d3.stack()
+          .keys(genres)
+          (percentageData);
+
+        svg.append("g")
+          .attr("transform", `translate(0, ${height})`)
+          .attr("class", "axis")
+          .call(d3.axisBottom(x).ticks(11));
+        svg.append("g")
+          .attr("class", "axis")
+          .call(d3.axisLeft(y).ticks(5).tickFormat(d => d + "%"));
+
+        svg.append("text")
+          .attr("class", "label")
+          .attr("transform", `translate(${width/2}, ${height + 45})`)
+          .style("text-anchor", "middle")
+          .text("Decade");
+
+        svg.append("text")
+          .attr("class", "label")
+          .attr("transform", "rotate(-90)")
+          .attr("y", -60)
+          .attr("x", -(height / 2))
+          .attr("dy", "1em")
+          .style("text-anchor", "middle")
+          .text("Percentage of Movies");
+
+        const barWidth = 50;
+        svg.append("g")
+          .selectAll("g")
+          .data(stackedData)
+          .join("g")
+          .attr("fill", d => color(d.key))
+          .selectAll("rect")
+          .data(d => d)
+          .join("rect")
+          .attr("x", d => x(d.data.decade) - barWidth/2)
+          .attr("y", d => y(d[1]) - 1)
+          .attr("height", d => y(d[0]) - y(d[1]))
+          .attr("width", barWidth);
+
+        const legend = svg.append("g")
+          .attr("class", "legend")
+          .attr("text-anchor", "start")
+          .selectAll("g")
+          .data(genres)
+          .join("g")
+          .attr("transform", (d, i) => `translate(${width + 20},${i * 20})`);
+
+        legend.append("rect")
+          .attr("x", 0)
+          .attr("width", 19)
+          .attr("height", 19)
+          .attr("fill", color);
+
+        legend.append("text")
+          .attr("x", 24)
+          .attr("y", 16)
+          .text(d => d.charAt(0).toUpperCase() + d.slice(1))
+          .style("fill", "red")
+          .style("font-size", 15);
+      });
+    })();
+
+    for (let i = 0; i < 18; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'blood-drop';
+      drop.style.left = Math.random() * window.innerWidth + 'px';
+      drop.style.top = Math.random() * window.innerHeight + 'px';
+      drop.style.width = Math.random() * 30 + 10 + 'px';
+      drop.style.height = drop.style.width;
+      document.body.appendChild(drop);
+    }
+
+    // Dimensions and margins
+    const margin = {top: 40, right: 220, bottom: 60, left: 80};
+    const width = 900 - margin.left - margin.right;
+    const height = 600 - margin.top - margin.bottom;
+
+    // Create SVG
+    const svg = d3.select("#chart")
+      .append("svg")
+      .attr("width", width + margin.left + margin.right)
+      .attr("height", height + margin.top + margin.bottom)
+      .append("g")
+      .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    svg.append("rect")
+      .attr("width", width)
+      .attr("height", height)
+      .attr("fill", "#110000");
+
+    // Tooltip 
+    const tooltip = d3.select("body").append("div")
+      .attr("class", "tooltip")
+      .style("opacity", 0);
+
+    d3.csv("data/movies.csv").then(function(data) {
+      data.forEach(d => {
+        d.Gross = +d.Gross;
+        d.Rating = +d.Rating;
+        d["Rating Count"] = +d["Rating Count"];
+        d.Budget = +d.Budget;
+        d.Year = new Date(d["Release Date"]).getFullYear();
+        d.Decade = Math.floor(d.Year / 10) * 10;
+      });
+
+      data = data.filter(d => d.Gross && d.Rating && d["Rating Count"]);
+
+      const genres = [...new Set(data.map(d => d.Genre))].sort();
+      const genreSelect = d3.select("#genre-select");
+
+      genres.forEach(genre => {
+        genreSelect.append("option")
+          .attr("value", genre)
+          .text(genre);
+      });
+
+      const xScale = d3.scaleLog()
+        .domain([d3.min(data, d => d.Gross) * 0.9, d3.max(data, d => d.Gross) * 1.1])
+        .range([0, width]);
+
+      const yScale = d3.scaleLinear()
+        .domain([3.9, 10.1])
+        .range([height, 0]);
+
+      const sizeScale = d3.scaleSqrt()
+        .domain([0, d3.max(data, d => d["Rating Count"])])
+        .range([3, 30]);
+
+      const colorScale = d3.scaleOrdinal()
+        .domain(genres)
+        .range(d3.schemeTableau10);
+
+      svg.append("g")
+        .attr("class", "grid")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(xScale)
+          .tickSize(-height)
+          .tickFormat("")
+          .ticks(8));
+
+      svg.append("g")
+        .attr("class", "grid")
+        .call(d3.axisLeft(yScale)
+          .tickSize(-width)
+          .tickFormat("")
+          .ticks(6));
+
+      const formatBillions = function(d) {
+        if (d >= 1000000000) {
+          return (d / 1000000000) + "B";
+        } else if (d >= 1000000) {
+          return (d / 1000000) + "M";
+        }
+        return d;
+      };
+
+      svg.append("g")
+        .attr("class", "axis axis--x")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(xScale)
+          .ticks(6, formatBillions)
+          .tickSizeOuter(0))
+        .append("text")
+        .attr("class", "axis-label")
+        .attr("x", width / 2)
+        .attr("y", 40)
+        .attr("fill", "#ff0000")
+        .text("Box Office Revenue");
+
+      svg.append("g")
+        .attr("class", "axis axis--y")
+        .call(d3.axisLeft(yScale)
+          .ticks(6)
+          .tickSizeOuter(0))
+        .append("text")
+        .attr("class", "axis-label")
+        .attr("transform", "rotate(-90)")
+        .attr("y", -50)
+        .attr("x", -height / 2)
+        .attr("fill", "#ff0000")
+        .text("IMDb Rating");
+
+      svg.append("text")
+        .attr("x", width / 2)
+        .attr("y", -10)
+        .attr("text-anchor", "middle")
+        .style("font-size", "16px")
+        .style("font-weight", "bold")
+        .style("fill", "#ff0000")
+        .style("text-shadow", "0 0 5px rgba(255, 0, 0, 0.7)")
+        .text("Movie Box Office Revenue vs Ratings (Bubble Size = Rating Count)");
+
+      const legend = svg.append("g")
+        .attr("class", "legend")
+        .attr("transform", `translate(${width + 30}, 0)`);
+
+      function updateChart() {
+        const selectedGenre = document.getElementById("genre-select").value;
+        const selectedDecade = document.getElementById("decade-select").value;
+
+        let filteredData = data;
+
+        if (selectedGenre !== "all") {
+          filteredData = filteredData.filter(d => d.Genre === selectedGenre);
+        }
+
+        if (selectedDecade !== "all") {
+          filteredData = filteredData.filter(d => d.Decade === +selectedDecade);
+        }
+
+        xScale.domain([d3.min(filteredData, d => d.Gross) * 0.9, d3.max(filteredData, d => d.Gross) * 1.1]);
+        yScale.domain([Math.max(3.9, d3.min(filteredData, d => d.Rating) * 0.9), 
+                       Math.min(10.1, d3.max(filteredData, d => d.Rating) * 1.1)]);
+        sizeScale.domain([0, d3.max(filteredData, d => d["Rating Count"])]);
+
+        svg.select(".axis--x").call(d3.axisBottom(xScale).ticks(6, formatBillions));
+        svg.select(".axis--y").call(d3.axisLeft(yScale).ticks(6));
+
+        const bubbles = svg.selectAll(".bubble")
+          .data(filteredData, d => d.Title);
+
+        bubbles.exit().remove();
+
+        bubbles.enter()
+          .append("circle")
+          .attr("class", "bubble")
+          .style("fill", d => colorScale(d.Genre))
+          .style("opacity", 0.8)
+          .on("mouseover", function(event, d) {
+            d3.select(this).style("opacity", 1);
+            tooltip.transition()
+              .duration(200)
+              .style("opacity", .9);
+            tooltip.html(`<strong style="color:#ff0000">${d.Title}</strong><br/>
+                          Year: ${d.Year}<br/>
+                          Genre: ${d.Genre}<br/>
+                          Rating: ${d.Rating}<br/>
+                          Revenue: $${d3.format(",")(d.Gross)}<br/>
+                          Votes: ${d3.format(",")(d["Rating Count"])}`)
+              .style("left", (event.pageX + 10) + "px")
+              .style("top", (event.pageY - 28) + "px");
+          })
+          .on("mouseout", function() {
+            d3.select(this).style("opacity", 0.8);
+            tooltip.transition()
+              .duration(500)
+              .style("opacity", 0);
+          })
+          .merge(bubbles)
+          .transition()
+          .duration(500)
+          .attr("cx", d => xScale(d.Gross))
+          .attr("cy", d => yScale(d.Rating))
+          .attr("r", d => sizeScale(d["Rating Count"]));
+
+        legend.selectAll("*").remove();
+
+        const legendItems = legend.selectAll(".legend-item")
+          .data(selectedGenre === "all" ? genres : [selectedGenre])
+          .enter()
+          .append("g")
+          .attr("class", "legend-item")
+          .attr("transform", (d, i) => `translate(0, ${i * 20})`);
+
+        legendItems.append("rect")
+          .attr("width", 18)
+          .attr("height", 18)
+          .style("fill", colorScale);
+
+        legendItems.append("text")
+          .attr("x", 24)
+          .attr("y", 9)
+          .attr("dy", ".35em")
+          .style("font-size", "11px")
+          .style("fill", "#fff")
+          .text(d => d);
+      }
+
+      updateChart();
+
+      d3.select("#genre-select").on("change", updateChart);
+      d3.select("#decade-select").on("change", updateChart);
+    });
+
+  (function() {
+    const width = 400;
+    const height = 400;
+    const margin = 40;
+    const radius = Math.min(width, height) / 2 - margin;
+
+    const svg = d3.select("#kill-count-pie")
+      .attr("width", width)
+      .attr("height", height)
+      .append("g")
+        .attr("transform", `translate(${width/2},${height/2})`);
+
+    const color = d3.scaleOrdinal()
+      .domain(["Male", "Female"])
+      .range(["#ff0000", "#1f77b4"]);
+
+    const pie = d3.pie()
+      .sort(null)
+      .value(d => d.count);
+
+    const arc = d3.arc()
+      .innerRadius(0)
+      .outerRadius(radius);
+
+    // UI refs
+    const slider = d3.select("#yearSlider");
+    const yearLabel = d3.select("#yearLabel");
+    const checkbox = d3.select("#totalCheckbox");
+    const playButton = d3.select("#playButton");
+
+    let dataByYear = [];
+    let totalMale = 0, totalFemale = 0;
+    let timer = null;
+    let isPlaying = false;
+
+    // load & parse your CSV
+    d3.csv("data/kills_count_with_gender.csv", d => ({
+      year: +d.Year,
+      male: +d["Male Kill Count"],
+      female: +d["Female Kill Count"]
+    })).then(raw => {
+      // Filter out year 0 if it exists in your data
+      raw = raw.filter(d => d.year > 0);
+      
+      // group & sum by year
+      dataByYear = Array.from(
+        d3.group(raw, d => d.year),
+        ([year, entries]) => ({
+          year,
+          male: d3.sum(entries, e => e.male),
+          female: d3.sum(entries, e => e.female)
+        })
+      ).sort((a,b) => a.year - b.year);
+
+      // compute totals
+      totalMale = d3.sum(dataByYear, d => d.male);
+      totalFemale = d3.sum(dataByYear, d => d.female);
+
+      // configure slider to start at first valid year
+      slider
+        .attr("min", 0)
+        .attr("max", dataByYear.length - 1)
+        .attr("step", 1)
+        .property("value", 0);
+
+      // initial label
+      yearLabel.text(dataByYear[0].year);
+
+      // hookup controls
+      slider.on("input", updateChart);
+      checkbox.on("change", () => {
+        // check for play pause toggle
+        if (checkbox.property("checked") && isPlaying) {
+          togglePlayPause();
+        }
+        updateChart();
+      });
+      playButton.on("click", togglePlayPause);
+
+      updateChart();
+    });
+
+    function updateChart() {
+      let pieData;
+      if (checkbox.property("checked")) {
+        slider.property("disabled", true);
+        yearLabel.text("All years");
+        pieData = pie([
+          { gender: "Male", count: totalMale },
+          { gender: "Female", count: totalFemale }
+        ]);
+      } else {
+        slider.property("disabled", false);
+        const idx = +slider.property("value");
+        const sel = dataByYear[idx];
+        yearLabel.text(sel.year);
+        pieData = pie([
+          { gender: "Male", count: sel.male },
+          { gender: "Female", count: sel.female }
+        ]);
+      }
+
+      // Improved transitions for pie slices
+      svg.selectAll("path")
+        .data(pieData, d => d.data.gender)
+        .join(
+          enter => enter.append("path")
+            .attr("stroke", "white")
+            .style("stroke-width", "2px")
+            .style("opacity", 0.7)
+            .attr("fill", d => color(d.data.gender))
+            .call(enter => enter
+              .transition()
+              .duration(750)
+              .ease(d3.easeCubicInOut)
+              .attrTween("d", function(d) {
+                const current = this._current || { startAngle: 0, endAngle: 0 };
+                const interpolate = d3.interpolateObject(current, d);
+                this._current = interpolate(0);
+                return function(t) {
+                  return arc(interpolate(t));
+                };
+              })
+            ),
+          update => update.call(update => update
+            .transition()
+            .duration(750)
+            .ease(d3.easeCubicInOut)
+            .attrTween("d", function(d) {
+              const current = this._current;
+              const interpolate = d3.interpolateObject(current, d);
+              this._current = interpolate(0);
+              return function(t) {
+                return arc(interpolate(t));
+              };
+            })
+          ),
+          exit => exit.remove()
+        );
+
+      // Improved transitions for labels
+      svg.selectAll("text")
+        .data(pieData, d => d.data.gender)
+        .join(
+          enter => enter.append("text")
+            .attr("dy", "0.35em")
+            .style("text-anchor", "middle")
+            .style("opacity", 0)
+            .call(enter => enter
+              .transition()
+              .duration(750)
+              .ease(d3.easeCubicInOut)
+              .attrTween("transform", function(d) {
+                const current = this._current || { startAngle: 0, endAngle: 0 };
+                const interpolate = d3.interpolateObject(current, d);
+                this._current = interpolate(0);
+                return function(t) {
+                  const interpolated = interpolate(t);
+                  return `translate(${arc.centroid(interpolated)})`;
+                };
+              })
+              .style("opacity", 1)
+              .text(d => `${d.data.gender}: ${d.data.count}`)
+            ),
+          update => update.call(update => update
+            .transition()
+            .duration(750)
+            .ease(d3.easeCubicInOut)
+            .attrTween("transform", function(d) {
+              const current = this._current;
+              const interpolate = d3.interpolateObject(current, d);
+              this._current = interpolate(0);
+              return function(t) {
+                const interpolated = interpolate(t);
+                return `translate(${arc.centroid(interpolated)})`;
+              };
+            })
+            .text(d => `${d.data.gender}: ${d.data.count}`)
+          ),
+          exit => exit
+            .transition()
+            .duration(750)
+            .ease(d3.easeCubicInOut)
+            .style("opacity", 0)
+            .remove()
+        );
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        clearInterval(timer);
+        isPlaying = false;
+        playButton.text("Play");
+      } else {
+        isPlaying = true;
+        playButton.text("Pause");
+        timer = setInterval(() => {
+          if (checkbox.property("checked")) {
+            togglePlayPause();
+            return;
+          }
+          let idx = +slider.property("value") + 1;
+          if (idx >= dataByYear.length) idx = 0;
+          slider.property("value", idx);
+          updateChart();
+        }, 1500);
+      }
+    }
+  })();
+
+  // MALE VS FEMALE DIALOGUE
+  (function() {
+    const margin = {top: 70, right: 150, bottom: 100, left: 100};
+    const width = 900 - margin.left - margin.right;
+    const height = 500 - margin.top - margin.bottom;
+    
+    const svg = d3.select("#dialogue-chart")
+      .attr("width", width + margin.left + margin.right)
+      .attr("height", height + margin.top + margin.bottom)
+      .append("g")
+      .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    d3.csv("data/dmf_linecounts.csv").then(function(data) {
+      // Parse data
+      data.forEach(d => {
+        d.Decade = d.Decade;
+        d.Male = +d["Male Dialogue Lines"];
+        d.Female = +d["Female Dialogue Lines"];
+      });
+
+      const subgroups = ["Male", "Female"];
+
+      const x = d3.scaleBand()
+        .domain(data.map(d => d.Decade))
+        .range([0, width])
+        .padding(0.2);
+
+      const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.Male + d.Female)]).nice()
+        .range([height, 0]);
+
+      const color = d3.scaleOrdinal()
+        .domain(subgroups)
+        .range(["#b30000", "#ff4d4d"]);
+
+      // Stack the data
+      const stackedData = d3.stack()
+        .keys(subgroups)
+        (data);
+
+      // Draw bars
+      svg.append("g")
+        .selectAll("g")
+        .data(stackedData)
+        .join("g")
+          .attr("fill", d => color(d.key))
+        .selectAll("rect")
+        .data(d => d)
+        .join("rect")
+          .attr("x", d => x(d.data.Decade))
+          .attr("y", height)
+          .attr("height", 0)
+          .attr("width", x.bandwidth())
+        .transition()
+          .duration(1500)
+          .ease(d3.easeBounceOut)
+          .attr("y", d => y(d[1]))
+          .attr("height", d => y(d[0]) - y(d[1]));
+
+      // Add X axis
+      svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .attr("class", "axis")
+        .call(d3.axisBottom(x));
+
+      // X axis Label
+      svg.append("text")
+        .attr("class", "label")
+        .attr("text-anchor", "middle")
+        .attr("x", width / 2)
+        .attr("y", height + 50)
+        .text("Decade");
+
+      // Add Y axis
+      svg.append("g")
+        .attr("class", "axis")
+        .call(d3.axisLeft(y));
+
+      // Y axis Label
+      svg.append("text")
+        .attr("class", "label")
+        .attr("text-anchor", "middle")
+        .attr("transform", `rotate(-90)`)
+        .attr("x", -(height / 2))
+        .attr("y", -60)
+        .text("Dialogue Lines");
+
+      // Legend
+      const legend = svg.append("g")
+        .attr("transform", `translate(${width + 20}, 0)`);
+
+      const legendItems = ["Male", "Female"];
+
+      legend.selectAll("rect")
+        .data(legendItems)
+        .enter()
+        .append("rect")
+          .attr("x", 0)
+          .attr("y", (d,i) => i*30)
+          .attr("width", 20)
+          .attr("height", 20)
+          .attr("fill", d => color(d))
+          .style("stroke", "white");
+
+      legend.selectAll("text")
+        .data(legendItems)
+        .enter()
+        .append("text")
+          .attr("x", 30)
+          .attr("y", (d,i) => i*30 + 15)
+          .attr("class", "legend")
+          .text(d => d);
+    });
+  })();
+
+    // GLOBAL CENSORSHIP MAP
+    (function() {
+      // Dimensions
+      const width = 900;
+      const height = 500;
+      const margin = { top: 20, right: 20, bottom: 20, left: 20 };
+
+      // Create chart
+      const svg = d3.select("#map")
+          .append("svg")
+          .attr("width", width)
+          .attr("height", height)
+          .style("background-color", "#000");
+
+      // Create ocean/water background
+      svg.append("rect")
+          .attr("class", "ocean")
+          .attr("width", width)
+          .attr("height", height)
+          .attr("fill", "#000");
+
+      // Create tooltip
+      const tooltip = d3.select("body").append("div")
+          .attr("class", "tooltip")
+          .style("opacity", 0);
+
+      // Projection and path generator
+      const projection = d3.geoNaturalEarth1()
+          .fitSize([width - margin.left - margin.right, height - margin.top - margin.bottom], { type: "Sphere" });
+          
+      const path = d3.geoPath().projection(projection);
+
+      // Color scale 
+      const color = d3.scaleSequential(d3.interpolateReds)
+          .domain([0, 100]);
+
+      // Load data
+      Promise.all([
+          d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"),
+          d3.csv("data/censorship_data.csv", d => {
+              return {
+                  iso_code: d.iso_code,
+                  country: d.country,
+                  censorship_score: +d.censorship_score,
+                  censorship_level: d.censorship_level
+              };
+          })
+      ]).then(([world, censorshipData]) => {
+          // Map ISO data to censorship data
+          const censorshipMap = {};
+          censorshipData.forEach(d => {
+              censorshipMap[d.iso_code] = d;
+          });
+
+          // Convert to geo data
+          const countries = topojson.feature(world, world.objects.countries).features;
+
+          // Draw countries
+          svg.selectAll(".country")
+              .data(countries)
+              .enter()
+              .append("path")
+              .attr("class", "country")
+              .attr("d", path)
+              .attr("fill", d => {
+                  const countryData = censorshipMap[d.id];
+                  return countryData ? color(countryData.censorship_score) : "#444";
+              })
+              .attr("stroke", "#fff")
+              .on("mouseover", function(event, d) {
+                  const countryData = censorshipMap[d.id];
+                  if (countryData) {
+                      tooltip.transition()
+                          .duration(200)
+                          .style("opacity", .9);
+                      tooltip.html(`
+                          <strong>${countryData.country}</strong><br/>
+                          Score: ${countryData.censorship_score.toFixed(2)}<br/>
+                          Level: ${countryData.censorship_level}
+                      `)
+                          .style("left", (event.pageX + 10) + "px")
+                          .style("top", (event.pageY - 28) + "px");
+                  }
+                  d3.select(this).attr("stroke", "#ff0000").attr("stroke-width", 1.5);
+              })
+              .on("mouseout", function() {
+                  tooltip.transition()
+                      .duration(500)
+                      .style("opacity", 0);
+                  d3.select(this).attr("stroke", "#fff").attr("stroke-width", 0.5);
+              });
+
+          // Update legend
+          const legend = d3.select("#censorship-legend")
+              .append("svg")
+              .attr("width", 600)
+              .attr("height", 60)
+              .style("background-color", "#000");
+
+          const legendWidth = 400;
+          const legendHeight = 20;
+          const legendMargin = { top: 5, right: 30, bottom: 30, left: 30 };
+
+          const legendX = d3.scaleLinear()
+              .domain(color.domain())
+              .range([0, legendWidth]);
+
+          const legendAxis = d3.axisBottom(legendX)
+              .tickValues([0, 20, 40, 60, 80, 100])
+              .tickFormat(d => d);
+
+          const legendSvg = legend.append("g")
+              .attr("transform", `translate(${legendMargin.left}, ${legendMargin.top})`);
+
+          const defs = legendSvg.append("defs");
+          const gradient = defs.append("linearGradient")
+              .attr("id", "legend-gradient")
+              .attr("x1", "0%")
+              .attr("x2", "100%")
+              .attr("y1", "0%")
+              .attr("y2", "0%");
+
+          // Add gradient
+          gradient.selectAll("stop")
+              .data(d3.range(0, 1.01, 0.1).map(t => color(t * 100)))
+              .enter()
+              .append("stop")
+              .attr("offset", (d, i) => i/10)
+              .attr("stop-color", d => d);
+
+          legendSvg.append("rect")
+              .attr("width", legendWidth)
+              .attr("height", legendHeight)
+              .style("fill", "url(#legend-gradient)");
+
+          legendSvg.append("g")
+              .attr("transform", `translate(0, ${legendHeight})`)
+              .call(legendAxis)
+              .attr("class", "axis");
+
+          legendSvg.append("text")
+              .attr("x", legendWidth / 2)
+              .attr("y", legendHeight + legendMargin.bottom)
+              .attr("text-anchor", "middle")
+              .text("Censorship Score")
+              .attr("fill", "#fff");
+
+      }).catch(error => {
+          console.error("Error loading data:", error);
+          alert("Error loading data. Check console for details.");
+      });
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createVaderVisualization();
+    });
+
+    async function createVaderVisualization() {
+      try {
+        const response = await fetch('data/Processed Heatmap Data VADER.json');
+        const data = await response.json();
+        
+        const container = document.getElementById('visualization-container');
+        
+        const margin = {top: 80, right: 50, bottom: 200, left: 120};
+        const width = 900 - margin.left - margin.right;
+        const height = 600 - margin.top - margin.bottom;
+        
+        const svg = d3.select('#visualization-container')
+          .append('svg')
+          .attr('width', width + margin.left + margin.right)
+          .attr('height', height + margin.top + margin.bottom)
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+        
+        const genres = data.genres;
+        const keywords = data.keywords;
+        
+        const x = d3.scaleBand()
+          .domain(genres)
+          .range([0, width])
+          .padding(0.05);
+        
+        const y = d3.scaleBand()
+          .domain(keywords)
+          .range([0, height])
+          .padding(0.05);
+        
+        const colorScale = d3.scaleSequential()
+          .interpolator(d3.interpolateRdYlGn)
+          .domain([-1, 1]);
+        
+        svg.append('g')
+          .attr('transform', `translate(0,${height})`)
+          .call(d3.axisBottom(x))
+          .selectAll('text')
+          .attr('transform', 'translate(-10,0)rotate(-45)')
+          .style('text-anchor', 'end')
+          .style('font-size', '12px')
+          .style('fill', 'var(--axis)');
+        
+        svg.append('g')
+          .call(d3.axisLeft(y))
+          .selectAll('text')
+          .style('font-size', '12px')
+          .style('fill', 'var(--axis)');
+        
+        const tooltip = d3.select('body')
+          .append('div')
+          .attr('class', 'tooltip')
+          .style('opacity', 0);
+        
+        svg.selectAll('rect')
+          .data(data.heatmapData)
+          .enter()
+          .append('rect')
+          .attr('x', d => x(d.genre))
+          .attr('y', d => y(d.keyword))
+          .attr('width', x.bandwidth())
+          .attr('height', y.bandwidth())
+          .style('fill', d => colorScale(d.sentimentScore))
+          .style('stroke', 'white')
+          .style('stroke-width', 1)
+          .on('mouseover', function(event, d) {
+            d3.select(this)
+              .style('stroke', 'red');
+            
+            tooltip.transition()
+              .duration(200)
+              .style('opacity', 0.9);
+            
+            const sentimentText = d.sentimentScore > 0 ? 
+              'Positive' : d.sentimentScore < 0 ? 
+              'Negative' : 'Neutral';
+            
+            const sentimentStrength = Math.abs(d.sentimentScore) * 100;
+            
+            tooltip.html(`
+              <strong>Genre:</strong> ${d.genre}<br/>
+              <strong>Keyword:</strong> ${d.keyword}<br/>
+              <strong>Sentiment:</strong> ${sentimentText} (${d.sentimentScore.toFixed(2)})<br/>
+              <strong>Strength:</strong> ${sentimentStrength.toFixed(0)}%<br/>
+              <strong>Occurrences:</strong> ${d.totalCount}
+            `)
+            .style('left', (event.pageX + 10) + 'px')
+            .style('top', (event.pageY - 28) + 'px');
+          })
+          .on('mouseout', function() {
+            d3.select(this)
+              .style('stroke-width', 1)
+              .style('stroke', 'white');
+            
+            tooltip.transition()
+              .duration(500)
+              .style('opacity', 0);
+          });
+        
+        svg.append('text')
+          .attr('x', width / 2)
+          .attr('y', -30)
+          .attr('text-anchor', 'middle')
+          .style('font-size', '18px')
+          .style('font-weight', 'bold')
+          .style('fill', 'var(--label)')
+          .text('Movie Genre & Keyword Sentiment Analysis using VADER');
+        
+        svg.append('text')
+          .attr('class', 'axis-label')
+          .attr('x', width / 2)
+          .attr('y', height + 80)
+          .attr('text-anchor', 'middle')
+          .style('fill', 'var(--label)')
+          .text('Movie Genres');
+        
+        svg.append('text')
+          .attr('class', 'axis-label')
+          .attr('transform', 'rotate(-90)')
+          .attr('x', -height / 2)
+          .attr('y', -80)
+          .attr('text-anchor', 'middle')
+          .style('fill', 'var(--label)')
+          .text('Keywords');
+        
+        createColorLegend(svg, colorScale, width, height);
+        
+      } catch (error) {
+        console.error('Error creating visualization:', error);
+      }
+    }
+
+    function createColorLegend(svg, colorScale, width, height) {
+      const legendWidth = 300;
+      const legendHeight = 20;
+      
+      const defs = svg.append('defs');
+      const linearGradient = defs.append('linearGradient')
+        .attr('id', 'sentiment-gradient');
+      
+      linearGradient.selectAll('stop')
+        .data([
+          {offset: '0%', color: colorScale(-1)},
+          {offset: '50%', color: colorScale(0)},
+          {offset: '100%', color: colorScale(1)}
+        ])
+        .enter()
+        .append('stop')
+        .attr('offset', d => d.offset)
+        .attr('stop-color', d => d.color);
+      
+      const legend = svg.append('g')
+        .attr('transform', `translate(${(width-legendWidth)/2},${height + 120})`);
+      
+      legend.append('rect')
+        .attr('width', legendWidth)
+        .attr('height', legendHeight)
+        .style('fill', 'url(#sentiment-gradient)');
+      
+      const legendScale = d3.scaleLinear()
+        .domain([-1, 1])
+        .range([0, legendWidth]);
+      
+      const legendAxis = d3.axisBottom(legendScale)
+        .tickFormat(d3.format('+.1f'))
+        .ticks(5);
+      
+      legend.append('g')
+        .attr('transform', `translate(0,${legendHeight})`)
+        .call(legendAxis)
+        .selectAll('text')
+        .style('fill', 'var(--axis)');
+      
+      legend.append('text')
+        .attr('x', legendWidth / 2)
+        .attr('y', -5)
+        .attr('text-anchor', 'middle')
+        .style('font-size', '12px')
+        .style('fill', 'var(--label)')
+        .text('Sentiment Score');
+    }
+
+    const startYear = 2000;
+    const endYear = 2023;
+    const years = d3.range(startYear, endYear + 1);
+    const yearsDiv = d3.select('.years');
+    const movieInfo = d3.select('.movie-details');
+    const yearsContainer = d3.select('.years-container');
+    const leftArrow = d3.select('.scroll-arrow.left');
+    const rightArrow = d3.select('.scroll-arrow.right');
+
+    // Movie database
+    const movies = {
+      2000: {
+          title: "Gladiator",
+          description: "The movie's impact lies in its powerful portrayal of honor, revenge, and the fight against tyranny, resonating deeply with audiences worldwide.",
+          image: "https://m.media-amazon.com/images/M/MV5BMDliMmNhNDEtODUyOS00MjNlLTgxODEtN2U3NzIxMGVkZTA1L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg",
+          rating: "8.5"
+      },
+      2001: {
+          title: "The Lord of the Rings: The Fellowship of the Ring",
+          description: "Its impact stems from its epic storytelling and rich world-building, inspiring a renewed passion for fantasy cinema.",
+          image: "https://m.media-amazon.com/images/M/MV5BN2EyZjM3NzUtNWUzMi00MTgxLWI0NTctMzY4M2VlOTdjZWRiXkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_.jpg",
+          rating: "8.8"
+      },
+      2002: {
+          title: "The Pianist",
+          description: "The film's impact comes from its harrowing and authentic depiction of survival and resilience during the Holocaust.",
+          image: "https://m.media-amazon.com/images/M/MV5BOWRiZDIxZjktMTA1NC00MDQ2LWEzMjUtMTliZmY3NjQ3ODJiXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg",
+          rating: "8.5"
+      },
+      2003: {
+          title: "The Lord of the Rings: The Return of the King",
+          description: "Its impact is marked by its grand scale and emotional depth, delivering a satisfying conclusion that captivated audiences.",
+          image: "https://m.media-amazon.com/images/M/MV5BNzA5ZDNlZWMtM2NhNS00NDJjLTk4NDItYTRmY2EwMWZlMTY3XkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg",
+          rating: "9.0"
+      },
+      2004: {
+          title: "Eternal Sunshine of the Spotless Mind",
+          description: "Its impact lies in its innovative narrative and emotional exploration of memory and love, challenging conventional storytelling.",
+          image: "https://m.media-amazon.com/images/M/MV5BMTY4NzcwODg3Nl5BMl5BanBnXkFtZTcwNTEwOTMyMw@@._V1_.jpg",
+          rating: "8.3"
+      },
+      2005: {
+          title: "Batman Begins",
+          description: "The film revitalized the superhero genre with a darker, more realistic tone, influencing future comic book adaptations.",
+          image: "https://m.media-amazon.com/images/M/MV5BOTY4YjI2N2MtYmFlMC00ZjcyLTg3YjEtMDQyM2ZjYzQ5YWFkXkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_.jpg",
+          rating: "8.2"
+      },
+      2006: {
+          title: "The Departed",
+          description: "Its impact is found in its intense storytelling and complex characters, reinvigorating the crime thriller genre.",
+          image: "https://m.media-amazon.com/images/M/MV5BMTI1MTY2OTIxNV5BMl5BanBnXkFtZTYwNjQ4NjY3._V1_.jpg",
+          rating: "8.5"
+      },
+      2007: {
+          title: "No Country for Old Men",
+          description: "The film's impact arises from its stark portrayal of fate and violence, leaving a lasting impression on modern cinema.",
+          image: "https://m.media-amazon.com/images/M/MV5BMjA5Njk3MjM4OV5BMl5BanBnXkFtZTcwMTc5MTE1MQ@@._V1_.jpg",
+          rating: "8.2"
+      },
+      2008: {
+          title: "The Dark Knight",
+          description: "Its impact is due to its complex characters and moral dilemmas, redefining the superhero genre with psychological depth.",
+          image: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_.jpg",
+          rating: "9.0"
+      },
+      2009: {
+          title: "Inglourious Basterds",
+          description: "The film's impact comes from its bold rewriting of history and sharp dialogue, offering a unique take on World War II.",
+          image: "https://m.media-amazon.com/images/M/MV5BOTJiNDEzOWYtMTVjOC00ZjlmLWE0NGMtZmE1OWVmZDQ2OWJhXkEyXkFqcGdeQXVyNTIzOTk5ODM@._V1_.jpg",
+          rating: "8.3"
+      },
+      2010: {
+          title: "Inception",
+          description: "Its impact is rooted in its inventive concept and mind-bending narrative, pushing the boundaries of mainstream sci-fi.",
+          image: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_.jpg",
+          rating: "8.8"
+      },
+      2011: {
+          title: "The Artist",
+          description: "The film's impact is in its nostalgic homage to silent cinema, reviving interest in classic filmmaking techniques.",
+          image: "https://m.media-amazon.com/images/M/MV5BMzk0NzQxMTM0OV5BMl5BanBnXkFtZTcwMzU4MDYyNQ@@._V1_.jpg",
+          rating: "7.9"
+      },
+      2012: {
+          title: "Django Unchained",
+          description: "Its impact lies in its provocative storytelling and bold critique of slavery, blending genre with social commentary.",
+          image: "https://m.media-amazon.com/images/M/MV5BMjIyNTQ5NjQ1OV5BMl5BanBnXkFtZTcwODg1MDU4OA@@._V1_.jpg",
+          rating: "8.4"
+      },
+      2013: {
+          title: "12 Years a Slave",
+          description: "The film's impact is its unflinching portrayal of slavery, bringing historical truths to a wide audience with emotional power.",
+          image: "https://m.media-amazon.com/images/M/MV5BMjExMTEzODkyN15BMl5BanBnXkFtZTcwNTU4NTc4OQ@@._V1_.jpg",
+          rating: "8.1"
+      },
+      2014: {
+          title: "Whiplash",
+          description: "Its impact comes from its intense exploration of ambition and mentorship, capturing the cost of artistic greatness.",
+          image: "https://m.media-amazon.com/images/M/MV5BOTA5NDZlZGUtMjAxOS00YTRkLTkwYmMtYWQ0NWEwZDZiNjEzXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg",
+          rating: "8.5"
+      },
+      2015: {
+          title: "Mad Max: Fury Road",
+          description: "The film's impact is in its relentless action and visual storytelling, redefining the post-apocalyptic genre.",
+          image: "https://m.media-amazon.com/images/M/MV5BN2EwM2I5OWMtMGQyMi00Zjg1LWJkNTctZTdjYTA4OGUwZjMyXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg",
+          rating: "8.1"
+      },
+      2016: {
+          title: "La La Land",
+          description: "Its impact lies in its modern tribute to classic musicals, blending romance and ambition with vibrant style.",
+          image: "https://m.media-amazon.com/images/M/MV5BMzUzNDM2NzM2MV5BMl5BanBnXkFtZTgwNTM3NTg4OTE@._V1_.jpg",
+          rating: "8.0"
+      },
+      2017: {
+          title: "Get Out",
+          description: "The film's impact is its sharp social commentary wrapped in horror, sparking conversations on race and privilege.",
+          image: "https://m.media-amazon.com/images/M/MV5BMjUxMDQwNjcyNl5BMl5BanBnXkFtZTgwNzcwMzc0MTI@._V1_.jpg",
+          rating: "7.7"
+      },
+      2018: {
+          title: "Spider-Man: Into the Spider-Verse",
+          description: "Its impact comes from its groundbreaking animation and fresh take on the Spider-Man legacy, inspiring diverse audiences.",
+          image: "https://m.media-amazon.com/images/M/MV5BMjMwNDkxMTgzOF5BMl5BanBnXkFtZTgwNTkwNTQ3NjM@._V1_.jpg",
+          rating: "8.4"
+      },
+      2019: {
+          title: "Parasite",
+          description: "The film's impact is its incisive critique of class disparity, blending dark humor with suspense to global acclaim.",
+          image: "https://m.media-amazon.com/images/M/MV5BYWZjMjk3ZTItODQ2ZC00NTY5LWE0ZDYtZTI3MjcwN2Q5NTVkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_.jpg",
+          rating: "8.5"
+      },
+      2020: {
+          title: "Nomadland",
+          description: "Its impact lies in its intimate portrayal of resilience and freedom, capturing the spirit of modern American nomads.",
+          image: "https://m.media-amazon.com/images/M/MV5BMTk0MDQ3MzAzOV5BMl5BanBnXkFtZTgwNzU1NzE3MjE@._V1_.jpg",
+          rating: "7.3"
+      },
+      2021: {
+          title: "Dune",
+          description: "The film's impact is in its epic scale and visual grandeur, successfully adapting a complex sci-fi classic for new audiences.",
+          image: "https://m.media-amazon.com/images/M/MV5BN2FjNmEyNWMtYzM0ZS00NjIyLTg5YzYtYThlMGVjNzE1OGViXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_.jpg",
+          rating: "8.0"
+      },
+      2022: {
+          title: "Everything Everywhere All at Once",
+          description: "Its impact comes from its inventive storytelling and emotional depth, exploring identity and existence across multiverses.",
+          image: "https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ1OS00NjZlLWIyMTgtYzk5Y2M3ZDVmMDk1XkEyXkFqcGdeQXVyMTAzMDg4NzU0._V1_.jpg",
+          rating: "8.0"
+      },
+      2023: {
+          title: "Oppenheimer",
+          description: "The film's impact is its profound exploration of scientific responsibility and the moral complexities of the atomic bomb.",
+          image: "https://m.media-amazon.com/images/M/MV5BMDBmYTZjNjUtN2M1MS00MTQ2LTk2ODgtNzc2M2QyZGE5NTVjXkEyXkFqcGdeQXVyNzAwMjU2MTY@._V1_.jpg",
+          rating: "8.6"
+      }
+    };
+
+    // Create timeline in a circular layout
+    const radius = 350; 
+    const totalYears = years.length;
+
+    // Update the year elements creation for more dynamic sizing and positioning
+    const yearElements = yearsDiv.selectAll('.year')
+      .data(years)
+      .enter()
+      .append('div')
+      .attr('class', 'year')
+      .style('transform', (d, i) => {
+        // Calculate position on the circle
+        const angle = ((i / totalYears) * 2 * Math.PI) - (Math.PI / 2); 
+        const x = radius * Math.cos(angle) + 28;
+        const y = radius * Math.sin(angle) + 23;
+        return `translate(${x + radius}px, ${y + radius}px)`;
+      })
+      .html(d => `<div class='year-dot'></div>${d}`)
+      .on('click', function(event, d) {
+        updateHighlight(d);
+        updateMovieInfo(d);
+      })
+      .on('mouseover', function(event, d) {
+        updateHighlight(d);
+        updateMovieInfo(d);
+      });
+
+    // Update highlight for a specific year
+    function updateHighlight(year) {
+      yearsDiv.selectAll('.year').classed('highlight', false);
+      const yearIndex = years.indexOf(year);
+      d3.select(`.year:nth-child(${yearIndex + 1})`).classed('highlight', true);
+    }
+
+    // Update movie info
+    function updateMovieInfo(year) {
+      const movie = movies[year];
+      const movieInfoElement = d3.select('.movie-info');
+      
+      d3.select('.movie-info h2').text(`${movie.title} (${year})`);
+      d3.select('.movie-poster')
+        .attr('src', movie.image)
+        .attr('alt', `${movie.title} poster`);
+      
+      movieInfo.html(`
+        <p>${movie.description}</p>
+        <div class="movie-rating">IMDb: ${movie.rating}/10 ★</div>
+      `);
+    }
+
+    // Set initial highlight and movie info
+    updateHighlight(startYear);
+    updateMovieInfo(startYear);
+  </script>
+
+  <!-- VADER Sentiment Analysis with Skulls -->
+  <script>
+    (function() {
+      const skullIcons = {
+        positive: "skull_positive.png",
+        neutral: "skull_neutral.png",
+        negative: "skull_negative.png"
+      };
+
+      const width = 1200;
+      const height = 1000;
+      const svg = d3.select("#sentiment-skulls");
+
+      // Load JSON file
+      d3.json("data/Processed Heatmap Data VADER.json").then(data => {
+        const tooltip = d3.select("#tooltip");
+
+        const genres = data.genres;
+        const keywords = data.keywords;
+        const map = d3.group(data.heatmapData, d => d.genre);
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const genreRadius = 300;
+        const keywordRadius = 70;
+
+        genres.forEach((genre, i) => {
+          const angle = (2 * Math.PI / genres.length) * i;
+          const x = centerX + genreRadius * Math.cos(angle);
+          const y = centerY + genreRadius * Math.sin(angle);
+
+          const group = svg.append("g")
+            .attr("class", "genre-group")
+            .attr("transform", `translate(${x},${y})`);
+
+          group.append("text")
+            .attr("y", -90)
+            .style("fill", "white")
+            .style("font-size", "16px")
+            .style("text-anchor", "middle")
+            .style("font-family", "'Courier New', monospace")
+            .text(genre);
+
+          const items = map.get(genre);
+          items.forEach((d, j) => {
+            const angle = (2 * Math.PI / items.length) * j;
+            const skullX = keywordRadius * Math.cos(angle);
+            const skullY = keywordRadius * Math.sin(angle);
+
+            const score = d.sentimentScore;
+            let icon, ringColor;
+
+            if (score > 0.2) {
+              icon = skullIcons.positive;
+              ringColor = "#4CAF50"; // green
+            } else if (score < -0.2) {
+              icon = skullIcons.negative;
+              ringColor = "#E53935"; // red
+            } else {
+              icon = skullIcons.neutral;
+              ringColor = "#9E9E9E"; // gray
+            }
+
+            // Group for each skull/ring
+            const skullGroup = group.append("g")
+              .attr("transform", `translate(${skullX},${skullY})`)
+              .on("mouseover", function(event) {
+                tooltip
+                  .style("opacity", 1)
+                  .html(`<strong>${d.keyword}</strong><br>Score: ${score.toFixed(2)}`)
+                  .style("left", (event.pageX + 10) + "px")
+                  .style("top", (event.pageY - 20) + "px");
+              })
+              .on("mouseout", function() {
+                tooltip.style("opacity", 0);
+              });
+
+            skullGroup.append("circle")
+              .attr("r", 16)
+              .attr("fill", ringColor)
+              .attr("opacity", 0.2);
+
+            skullGroup.append("image")
+              .attr("href", icon)
+              .attr("x", -12)
+              .attr("y", -12)
+              .attr("width", 24)
+              .attr("height", 24);
+
+            skullGroup.append("title")
+              .text(`${d.keyword}: ${score.toFixed(2)}`);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

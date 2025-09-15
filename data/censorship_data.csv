@@ -1,0 +1,194 @@
+country,iso_code,censorship_score,censorship_level
+Afghanistan,004,78.91,Most censored
+Albania,008,32.45,Moderate
+Algeria,012,65.78,Most censored
+Andorra,020,8.23,Least censored
+Angola,024,54.67,Moderate
+Antigua and Barbuda,028,15.89,Least censored
+Argentina,032,29.34,Moderate
+Armenia,051,38.56,Moderate
+Australia,036,15.62,Least censored
+Austria,040,9.45,Least censored
+Azerbaijan,031,69.78,Most censored
+Bahamas,044,12.34,Least censored
+Bahrain,048,82.45,Most censored
+Bangladesh,050,58.90,Moderate
+Barbados,052,14.78,Least censored
+Belarus,112,70.23,Most censored
+Belgium,056,7.82,Least censored
+Belize,084,18.92,Least censored
+Benin,204,25.67,Moderate
+Bhutan,064,48.76,Moderate
+Bolivia,068,36.45,Moderate
+Bosnia and Herzegovina,070,28.12,Moderate
+Botswana,072,22.34,Moderate
+Brazil,076,32.45,Moderate
+Brunei,096,72.34,Most censored
+Bulgaria,100,30.56,Moderate
+Burkina Faso,854,42.78,Moderate
+Burundi,108,75.67,Most censored
+Cambodia,116,64.32,Most censored
+Cameroon,120,53.21,Moderate
+Canada,124,11.23,Least censored
+Cape Verde,132,16.89,Least censored
+Central African Republic,140,68.45,Most censored
+Chad,148,77.89,Most censored
+Chile,152,19.87,Least censored
+China,156,85.67,Most censored
+Colombia,170,35.78,Moderate
+Comoros,174,44.32,Moderate
+Congo (Brazzaville),178,62.34,Most censored
+Congo (Kinshasa),180,71.45,Most censored
+Costa Rica,188,10.45,Least censored
+Croatia,191,20.12,Moderate
+Cuba,192,80.12,Most censored
+Cyprus,196,13.56,Least censored
+Czechia,203,12.34,Least censored
+Denmark,208,7.82,Least censored
+Djibouti,262,73.45,Most censored
+Dominica,212,9.12,Least censored
+Dominican Republic,214,31.67,Moderate
+Ecuador,218,27.89,Moderate
+Egypt,818,72.34,Most censored
+El Salvador,222,39.56,Moderate
+Equatorial Guinea,226,88.12,Most censored
+Eritrea,232,84.56,Most censored
+Estonia,233,9.12,Least censored
+Eswatini,748,66.78,Most censored
+Ethiopia,231,73.45,Most censored
+Fiji,242,40.23,Moderate
+Finland,246,6.24,Least censored
+France,250,14.78,Least censored
+Gabon,266,59.34,Moderate
+Gambia,270,47.89,Moderate
+Georgia,268,33.45,Moderate
+Germany,276,10.45,Least censored
+Ghana,288,26.78,Moderate
+Greece,300,24.56,Moderate
+Grenada,308,11.23,Least censored
+Guatemala,320,43.67,Moderate
+Guinea,324,55.78,Moderate
+Guinea-Bissau,624,52.14,Moderate
+Guyana,328,17.89,Least censored
+Haiti,332,51.23,Moderate
+Honduras,340,45.67,Moderate
+Hungary,348,37.89,Moderate
+Iceland,352,4.35,Least censored
+India,356,40.23,Moderate
+Indonesia,360,44.32,Moderate
+Iran,364,82.45,Most censored
+Iraq,368,70.12,Most censored
+Ireland,372,8.91,Least censored
+Israel,376,32.67,Moderate
+Italy,380,26.45,Moderate
+Jamaica,388,16.78,Least censored
+Japan,392,18.92,Least censored
+Jordan,400,63.21,Most censored
+Kazakhstan,398,67.89,Most censored
+Kenya,404,41.56,Moderate
+Kiribati,296,14.32,Least censored
+Kuwait,414,74.56,Most censored
+Kyrgyzstan,417,49.78,Moderate
+Laos,418,79.34,Most censored
+Latvia,428,12.45,Least censored
+Lebanon,422,50.12,Moderate
+Lesotho,426,30.78,Moderate
+Liberia,430,34.56,Moderate
+Libya,434,81.23,Most censored
+Liechtenstein,438,5.67,Least censored
+Lithuania,440,11.89,Least censored
+Luxembourg,442,6.72,Least censored
+Madagascar,450,46.78,Moderate
+Malawi,454,38.45,Moderate
+Malaysia,458,52.14,Moderate
+Maldives,462,60.12,Most censored
+Mali,466,57.89,Moderate
+Malta,470,13.45,Least censored
+Marshall Islands,584,10.78,Least censored
+Mauritania,478,69.34,Most censored
+Mauritius,480,19.56,Least censored
+Mexico,484,45.78,Moderate
+Micronesia,583,9.34,Least censored
+Moldova,498,36.78,Moderate
+Monaco,492,3.45,Least censored
+Mongolia,496,31.23,Moderate
+Montenegro,499,25.67,Moderate
+Morocco,504,58.90,Moderate
+Mozambique,508,53.45,Moderate
+Myanmar,104,77.89,Most censored
+Namibia,516,21.23,Moderate
+Nauru,520,12.78,Least censored
+Nepal,524,47.56,Moderate
+Netherlands,528,9.45,Least censored
+New Zealand,554,7.89,Least censored
+Nicaragua,558,65.67,Most censored
+Niger,562,48.90,Moderate
+Nigeria,566,54.32,Moderate
+North Korea,408,95.83,Most censored
+North Macedonia,807,28.45,Moderate
+Norway,578,5.67,Least censored
+Oman,512,76.78,Most censored
+Pakistan,586,63.21,Most censored
+Palau,585,8.23,Least censored
+Panama,591,22.56,Moderate
+Papua New Guinea,598,39.78,Moderate
+Paraguay,600,35.67,Moderate
+Peru,604,30.12,Moderate
+Philippines,608,48.76,Moderate
+Poland,616,27.34,Moderate
+Portugal,620,19.87,Least censored
+Qatar,634,75.34,Most censored
+Romania,642,29.56,Moderate
+Russia,643,65.78,Most censored
+Rwanda,646,68.90,Most censored
+Saint Kitts and Nevis,659,7.56,Least censored
+Saint Lucia,662,10.12,Least censored
+Saint Vincent and the Grenadines,670,9.78,Least censored
+Samoa,882,11.45,Least censored
+San Marino,674,4.56,Least censored
+Sao Tome and Principe,678,15.67,Least censored
+Saudi Arabia,682,78.34,Most censored
+Senegal,686,37.23,Moderate
+Serbia,688,33.78,Moderate
+Seychelles,690,16.45,Least censored
+Sierra Leone,694,42.34,Moderate
+Singapore,702,55.67,Moderate
+Slovakia,703,17.89,Least censored
+Slovenia,705,12.56,Least censored
+Solomon Islands,90,18.34,Least censored
+Somalia,706,83.45,Most censored
+South Africa,710,38.56,Moderate
+South Korea,410,24.78,Moderate
+South Sudan,728,87.89,Most censored
+Spain,724,28.12,Moderate
+Sri Lanka,144,56.78,Moderate
+Sudan,729,74.32,Most censored
+Suriname,740,20.45,Moderate
+Sweden,752,6.72,Least censored
+Switzerland,756,8.91,Least censored
+Syria,760,92.56,Most censored
+Tajikistan,762,80.34,Most censored
+Tanzania,834,51.78,Moderate
+Thailand,764,53.21,Moderate
+Timor-Leste,626,22.78,Moderate
+Togo,768,47.23,Moderate
+Tonga,776,13.78,Least censored
+Trinidad and Tobago,780,21.56,Moderate
+Tunisia,788,49.56,Moderate
+Turkey,792,58.90,Moderate
+Turkmenistan,795,88.12,Most censored
+Tuvalu,798,6.89,Least censored
+Uganda,800,59.78,Moderate
+Ukraine,804,42.56,Moderate
+United Arab Emirates,784,72.89,Most censored
+United Kingdom,826,12.34,Least censored
+United States,840,23.56,Moderate
+Uruguay,858,14.56,Least censored
+Uzbekistan,860,74.32,Most censored
+Vanuatu,548,16.78,Least censored
+Vatican City,336,0.00,Least censored
+Venezuela,862,68.45,Most censored
+Vietnam,704,75.67,Most censored
+Yemen,887,89.12,Most censored
+Zambia,894,43.89,Moderate
+Zimbabwe,716,66.78,Most censored

@@ -1,0 +1,666 @@
+{
+  "genres": [
+    "Drama",
+    "Comedy",
+    "Action",
+    "Horror",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "Documentary"
+  ],
+  "keywords": [
+    "story",
+    "character",
+    "acting",
+    "plot",
+    "visuals",
+    "music",
+    "direction",
+    "screenplay",
+    "cinematography",
+    "performance"
+  ],
+  "heatmapData": [
+    {
+      "genre": "Drama",
+      "keyword": "story",
+      "positiveCount": 21,
+      "negativeCount": 21,
+      "totalCount": 42,
+      "sentimentScore": 0.0020862167454725796
+    },
+    {
+      "genre": "Drama",
+      "keyword": "character",
+      "positiveCount": 7,
+      "negativeCount": 18,
+      "totalCount": 25,
+      "sentimentScore": -0.4455879621593613
+    },
+    {
+      "genre": "Drama",
+      "keyword": "acting",
+      "positiveCount": 26,
+      "negativeCount": 5,
+      "totalCount": 31,
+      "sentimentScore": 0.6712339732163406
+    },
+    {
+      "genre": "Drama",
+      "keyword": "plot",
+      "positiveCount": 5,
+      "negativeCount": 7,
+      "totalCount": 12,
+      "sentimentScore": -0.13792218291186253
+    },
+    {
+      "genre": "Drama",
+      "keyword": "visuals",
+      "positiveCount": 38,
+      "negativeCount": 17,
+      "totalCount": 55,
+      "sentimentScore": 0.37954301355784703
+    },
+    {
+      "genre": "Drama",
+      "keyword": "music",
+      "positiveCount": 10,
+      "negativeCount": 20,
+      "totalCount": 30,
+      "sentimentScore": -0.3651275043083513
+    },
+    {
+      "genre": "Drama",
+      "keyword": "direction",
+      "positiveCount": 7,
+      "negativeCount": 5,
+      "totalCount": 12,
+      "sentimentScore": 0.14521791176404586
+    },
+    {
+      "genre": "Drama",
+      "keyword": "screenplay",
+      "positiveCount": 12,
+      "negativeCount": 38,
+      "totalCount": 50,
+      "sentimentScore": -0.5033798948236569
+    },
+    {
+      "genre": "Drama",
+      "keyword": "cinematography",
+      "positiveCount": 10,
+      "negativeCount": 32,
+      "totalCount": 42,
+      "sentimentScore": -0.5130753593992604
+    },
+    {
+      "genre": "Drama",
+      "keyword": "performance",
+      "positiveCount": 50,
+      "negativeCount": 7,
+      "totalCount": 57,
+      "sentimentScore": 0.7649485601952114
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "story",
+      "positiveCount": 17,
+      "negativeCount": 35,
+      "totalCount": 52,
+      "sentimentScore": -0.33171649799396585
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "character",
+      "positiveCount": 24,
+      "negativeCount": 7,
+      "totalCount": 31,
+      "sentimentScore": 0.5190567414198357
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "acting",
+      "positiveCount": 41,
+      "negativeCount": 9,
+      "totalCount": 50,
+      "sentimentScore": 0.6237054193118379
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "plot",
+      "positiveCount": 38,
+      "negativeCount": 19,
+      "totalCount": 57,
+      "sentimentScore": 0.32020091545401974
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "visuals",
+      "positiveCount": 26,
+      "negativeCount": 24,
+      "totalCount": 50,
+      "sentimentScore": 0.053455788585057284
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "music",
+      "positiveCount": 23,
+      "negativeCount": 14,
+      "totalCount": 37,
+      "sentimentScore": 0.22357136131486868
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "direction",
+      "positiveCount": 5,
+      "negativeCount": 10,
+      "totalCount": 15,
+      "sentimentScore": -0.2940218437236095
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "screenplay",
+      "positiveCount": 6,
+      "negativeCount": 28,
+      "totalCount": 34,
+      "sentimentScore": -0.6763029764145152
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "cinematography",
+      "positiveCount": 10,
+      "negativeCount": 7,
+      "totalCount": 17,
+      "sentimentScore": 0.15246725395455826
+    },
+    {
+      "genre": "Comedy",
+      "keyword": "performance",
+      "positiveCount": 28,
+      "negativeCount": 21,
+      "totalCount": 49,
+      "sentimentScore": 0.15075431075126805
+    },
+    {
+      "genre": "Action",
+      "keyword": "story",
+      "positiveCount": 14,
+      "negativeCount": 18,
+      "totalCount": 32,
+      "sentimentScore": -0.12248423808142203
+    },
+    {
+      "genre": "Action",
+      "keyword": "character",
+      "positiveCount": 27,
+      "negativeCount": 18,
+      "totalCount": 45,
+      "sentimentScore": 0.19512658304199107
+    },
+    {
+      "genre": "Action",
+      "keyword": "acting",
+      "positiveCount": 16,
+      "negativeCount": 8,
+      "totalCount": 24,
+      "sentimentScore": 0.3367596530184784
+    },
+    {
+      "genre": "Action",
+      "keyword": "plot",
+      "positiveCount": 9,
+      "negativeCount": 12,
+      "totalCount": 21,
+      "sentimentScore": -0.17708928631062665
+    },
+    {
+      "genre": "Action",
+      "keyword": "visuals",
+      "positiveCount": 28,
+      "negativeCount": 22,
+      "totalCount": 50,
+      "sentimentScore": 0.12889741408760202
+    },
+    {
+      "genre": "Action",
+      "keyword": "music",
+      "positiveCount": 26,
+      "negativeCount": 16,
+      "totalCount": 42,
+      "sentimentScore": 0.23478023125065936
+    },
+    {
+      "genre": "Action",
+      "keyword": "direction",
+      "positiveCount": 15,
+      "negativeCount": 8,
+      "totalCount": 23,
+      "sentimentScore": 0.2708511150233054
+    },
+    {
+      "genre": "Action",
+      "keyword": "screenplay",
+      "positiveCount": 23,
+      "negativeCount": 7,
+      "totalCount": 30,
+      "sentimentScore": 0.5319188950615196
+    },
+    {
+      "genre": "Action",
+      "keyword": "cinematography",
+      "positiveCount": 15,
+      "negativeCount": 6,
+      "totalCount": 21,
+      "sentimentScore": 0.44991622708255075
+    },
+    {
+      "genre": "Action",
+      "keyword": "performance",
+      "positiveCount": 24,
+      "negativeCount": 24,
+      "totalCount": 48,
+      "sentimentScore": 0.019402717353934527
+    },
+    {
+      "genre": "Horror",
+      "keyword": "story",
+      "positiveCount": 21,
+      "negativeCount": 6,
+      "totalCount": 27,
+      "sentimentScore": 0.5495877834487444
+    },
+    {
+      "genre": "Horror",
+      "keyword": "character",
+      "positiveCount": 22,
+      "negativeCount": 28,
+      "totalCount": 50,
+      "sentimentScore": -0.12482000301480542
+    },
+    {
+      "genre": "Horror",
+      "keyword": "acting",
+      "positiveCount": 23,
+      "negativeCount": 20,
+      "totalCount": 43,
+      "sentimentScore": 0.07733514628765548
+    },
+    {
+      "genre": "Horror",
+      "keyword": "plot",
+      "positiveCount": 6,
+      "negativeCount": 9,
+      "totalCount": 15,
+      "sentimentScore": -0.14014028259601347
+    },
+    {
+      "genre": "Horror",
+      "keyword": "visuals",
+      "positiveCount": 21,
+      "negativeCount": 4,
+      "totalCount": 25,
+      "sentimentScore": 0.6401963215871262
+    },
+    {
+      "genre": "Horror",
+      "keyword": "music",
+      "positiveCount": 27,
+      "negativeCount": 13,
+      "totalCount": 40,
+      "sentimentScore": 0.34682304261311847
+    },
+    {
+      "genre": "Horror",
+      "keyword": "direction",
+      "positiveCount": 10,
+      "negativeCount": 48,
+      "totalCount": 58,
+      "sentimentScore": -0.650762863304218
+    },
+    {
+      "genre": "Horror",
+      "keyword": "screenplay",
+      "positiveCount": 19,
+      "negativeCount": 15,
+      "totalCount": 34,
+      "sentimentScore": 0.09863366257730175
+    },
+    {
+      "genre": "Horror",
+      "keyword": "cinematography",
+      "positiveCount": 7,
+      "negativeCount": 41,
+      "totalCount": 48,
+      "sentimentScore": -0.6981880546061565
+    },
+    {
+      "genre": "Horror",
+      "keyword": "performance",
+      "positiveCount": 24,
+      "negativeCount": 13,
+      "totalCount": 37,
+      "sentimentScore": 0.3076067566858661
+    },
+    {
+      "genre": "Romance",
+      "keyword": "story",
+      "positiveCount": 23,
+      "negativeCount": 9,
+      "totalCount": 32,
+      "sentimentScore": 0.41732930809094304
+    },
+    {
+      "genre": "Romance",
+      "keyword": "character",
+      "positiveCount": 43,
+      "negativeCount": 16,
+      "totalCount": 59,
+      "sentimentScore": 0.44292225859449713
+    },
+    {
+      "genre": "Romance",
+      "keyword": "acting",
+      "positiveCount": 10,
+      "negativeCount": 5,
+      "totalCount": 15,
+      "sentimentScore": 0.37128835584878866
+    },
+    {
+      "genre": "Romance",
+      "keyword": "plot",
+      "positiveCount": 6,
+      "negativeCount": 6,
+      "totalCount": 12,
+      "sentimentScore": 0.005402718600606082
+    },
+    {
+      "genre": "Romance",
+      "keyword": "visuals",
+      "positiveCount": 10,
+      "negativeCount": 3,
+      "totalCount": 13,
+      "sentimentScore": 0.5166093404670185
+    },
+    {
+      "genre": "Romance",
+      "keyword": "music",
+      "positiveCount": 44,
+      "negativeCount": 15,
+      "totalCount": 59,
+      "sentimentScore": 0.4954909949194749
+    },
+    {
+      "genre": "Romance",
+      "keyword": "direction",
+      "positiveCount": 9,
+      "negativeCount": 35,
+      "totalCount": 44,
+      "sentimentScore": -0.5958932758179692
+    },
+    {
+      "genre": "Romance",
+      "keyword": "screenplay",
+      "positiveCount": 19,
+      "negativeCount": 36,
+      "totalCount": 55,
+      "sentimentScore": -0.3237419062751017
+    },
+    {
+      "genre": "Romance",
+      "keyword": "cinematography",
+      "positiveCount": 11,
+      "negativeCount": 34,
+      "totalCount": 45,
+      "sentimentScore": -0.5002389969878454
+    },
+    {
+      "genre": "Romance",
+      "keyword": "performance",
+      "positiveCount": 3,
+      "negativeCount": 14,
+      "totalCount": 17,
+      "sentimentScore": -0.6060311422343392
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "story",
+      "positiveCount": 15,
+      "negativeCount": 35,
+      "totalCount": 50,
+      "sentimentScore": -0.4171261984296243
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "character",
+      "positiveCount": 18,
+      "negativeCount": 21,
+      "totalCount": 39,
+      "sentimentScore": -0.06511622034740587
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "acting",
+      "positiveCount": 11,
+      "negativeCount": 6,
+      "totalCount": 17,
+      "sentimentScore": 0.26338025373874907
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "plot",
+      "positiveCount": 17,
+      "negativeCount": 42,
+      "totalCount": 59,
+      "sentimentScore": -0.4159850436042192
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "visuals",
+      "positiveCount": 17,
+      "negativeCount": 22,
+      "totalCount": 39,
+      "sentimentScore": -0.13222437400747247
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "music",
+      "positiveCount": 15,
+      "negativeCount": 24,
+      "totalCount": 39,
+      "sentimentScore": -0.2052131971997205
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "direction",
+      "positiveCount": 9,
+      "negativeCount": 36,
+      "totalCount": 45,
+      "sentimentScore": -0.5981116844607892
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "screenplay",
+      "positiveCount": 26,
+      "negativeCount": 15,
+      "totalCount": 41,
+      "sentimentScore": 0.2847116374695529
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "cinematography",
+      "positiveCount": 25,
+      "negativeCount": 12,
+      "totalCount": 37,
+      "sentimentScore": 0.3316669022423908
+    },
+    {
+      "genre": "Sci-Fi",
+      "keyword": "performance",
+      "positiveCount": 11,
+      "negativeCount": 27,
+      "totalCount": 38,
+      "sentimentScore": -0.4132042130921264
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "story",
+      "positiveCount": 7,
+      "negativeCount": 11,
+      "totalCount": 18,
+      "sentimentScore": -0.19960705927594774
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "character",
+      "positiveCount": 10,
+      "negativeCount": 31,
+      "totalCount": 41,
+      "sentimentScore": -0.49039784990327945
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "acting",
+      "positiveCount": 26,
+      "negativeCount": 8,
+      "totalCount": 34,
+      "sentimentScore": 0.5076717257938966
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "plot",
+      "positiveCount": 16,
+      "negativeCount": 38,
+      "totalCount": 54,
+      "sentimentScore": -0.40390867921477985
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "visuals",
+      "positiveCount": 31,
+      "negativeCount": 10,
+      "totalCount": 41,
+      "sentimentScore": 0.5093559652546744
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "music",
+      "positiveCount": 14,
+      "negativeCount": 11,
+      "totalCount": 25,
+      "sentimentScore": 0.15014910523047836
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "direction",
+      "positiveCount": 12,
+      "negativeCount": 13,
+      "totalCount": 25,
+      "sentimentScore": -0.06419845972208553
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "screenplay",
+      "positiveCount": 25,
+      "negativeCount": 14,
+      "totalCount": 39,
+      "sentimentScore": 0.28118209206632394
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "cinematography",
+      "positiveCount": 15,
+      "negativeCount": 12,
+      "totalCount": 27,
+      "sentimentScore": 0.09462077619560802
+    },
+    {
+      "genre": "Thriller",
+      "keyword": "performance",
+      "positiveCount": 11,
+      "negativeCount": 17,
+      "totalCount": 28,
+      "sentimentScore": -0.2246240391761141
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "story",
+      "positiveCount": 10,
+      "negativeCount": 12,
+      "totalCount": 22,
+      "sentimentScore": -0.1037783427088752
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "character",
+      "positiveCount": 10,
+      "negativeCount": 21,
+      "totalCount": 31,
+      "sentimentScore": -0.3730373411323498
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "acting",
+      "positiveCount": 36,
+      "negativeCount": 14,
+      "totalCount": 50,
+      "sentimentScore": 0.4339008866042795
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "plot",
+      "positiveCount": 13,
+      "negativeCount": 15,
+      "totalCount": 28,
+      "sentimentScore": -0.05375616859068883
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "visuals",
+      "positiveCount": 21,
+      "negativeCount": 20,
+      "totalCount": 41,
+      "sentimentScore": 0.04832681135326311
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "music",
+      "positiveCount": 15,
+      "negativeCount": 8,
+      "totalCount": 23,
+      "sentimentScore": 0.32772054781648957
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "direction",
+      "positiveCount": 18,
+      "negativeCount": 13,
+      "totalCount": 31,
+      "sentimentScore": 0.15241877524038672
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "screenplay",
+      "positiveCount": 43,
+      "negativeCount": 12,
+      "totalCount": 55,
+      "sentimentScore": 0.5641052136616922
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "cinematography",
+      "positiveCount": 21,
+      "negativeCount": 6,
+      "totalCount": 27,
+      "sentimentScore": 0.5475251970243529
+    },
+    {
+      "genre": "Documentary",
+      "keyword": "performance",
+      "positiveCount": 22,
+      "negativeCount": 8,
+      "totalCount": 30,
+      "sentimentScore": 0.4559784660679002
+    }
+  ]
+}

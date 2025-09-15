@@ -1,0 +1,483 @@
+Movie Name,Director,Year,Jump Count,Rating,Netflix (US),Kill Count
+A Quiet Place,John Krasinski,2018,14,4,No,4
+Alone,Banjong Pisanthanakun & Parkpoom Wongpoom,2007,21,4.5,No,2
+Annabelle Comes Home,Gary Dauberman,2019,20,4,No,0
+Annabelle: Creation,David F. Sandberg,2017,23,4.5,No,12
+Aterrados (Terrified),Demian Rugna,2017,13,4,No,4
+Banshee Chapter,Blair Erickson,2013,22,5,No,5
+Blair Witch,Adam Wingard,2016,18,4,No,3
+Candyman,Bernard Rose,1992,16,4,No,5
+Countdown,Justin Dec,2019,17,4,No,8
+Darkness Falls,Jonathan Liebesman,2003,19,4,No,17
+Dead Silence,James Wan,2007,15,4,No,8
+Death of a Vlogger,Graham Hughes,2019,14,4,No,1
+Deliver Us From Evil,Scott Derrickson,2014,16,4,No,14
+Demonic,Will Canon,2015,17,4,Yes,16
+Don’t Hang Up,Damien Macac & Alexis Wajsbrot,2016,4,4,No,5
+Don’t Listen (Voces),Ángel Gom�cz Hernández,2020,27,4.5,Yes,4
+Drag Me To Hell,Sam Raimi,2009,23,4.5,No,4
+Evil Dead,Fede Alvarez,2013,20,4,No,5
+Evil Dead II,Sam Raimi,1987,27,4,No,8
+Exorcist: The Beginning,Renny Harlin,2004,17,4,No,9
+Extraterrestrial,Colin Minihan,2014,30,4.5,No,8
+Flatliners,Niels Arden Oplev,2017,20,4,No,5
+Freddy vs. Jason,Ronny Yu,2003,24,4,No,21
+Friday the 13th,Marcus Nispel,2009,23,4,No,10
+Friend Request,Simon Verhoeven,2016,21,4,Yes,9
+Gehenna: Where Death Lives,Hiroshi Katagiri,2016,20,4,No,7
+Ghost Stories,Jeremy Dyson; Andy Nyman,2017,21,4,No,4
+Ghostland,Pascal Laugier,2018,21,4,No,6
+Grave Encounters,Colin Minihan & Stuart Ortiz,2011,12,4,No,9
+Haunt,Scott Beck & Bryan Woods,2019,16,4,No,11
+Hell Fest,Gregory Plotkin,2018,28,5,No,6
+Host,Rob Savage,2020,23,4,No,8
+House of Wax,Jaume Collet-Serra,2005,16,4,No,7
+Insidious,James Wan,2010,24,5,No,2
+Insidious: Chapter 2,James Wan,2013,22,4,No,3
+Insidious: Chapter 3,Leigh Whannell,2015,15,4,No,4
+Insidious: The Last Key,Adam Robitel,2018,15,4,No,6
+It,Andy Muschietti,2017,23,4,No,7
+It Chapter Two,Andy Muschietti,2019,24,4,No,9
+Ju On: The Final Curse,Masayuki Ochiai,2015,15,4,No,9
+Last Shift,Anthony DiBlasi,2014,17,4,No,2
+Lights Out,David F. Sandberg,2016,19,4.5,No,3
+Lord of Illusions,Clive Barker,1995,15,4,No,7
+Mirrors,Alexandre Aja,2008,15,4,No,9
+Ouija,Stiles White,2014,16,4,No,2
+Ouija: Origin of Evil,Mike Flanagan,2016,18,4,No,6
+P2,Franck Khalfoun,2007,16,4,No,6
+Pandorum,Christian Alvart,2009,13,4,Yes,7
+Paranormal Activity 3,Henry Joost & Ariel Schulman,2011,20,4,No,3
+Paranormal Activity 4,Ariel Schulman & Henry Joost,2012,21,3.5,No,4
+Paranormal Activity: The Ghost Dimension,Gregory Plotkin,2015,29,4,No,2
+Poltergeist – Extended Cut,Gil Kenan,2015,22,4,No,5
+Poltergeist – Theatrical Cut,Gil Kenan,2015,21,4,No,4
+Resident Evil: The Final Chapter,Paul W.S. Anderson,2016,29,4.5,No,17
+Sadako 3D,Tsutomu Hanabusa,2012,15,4,No,11
+Sadako 3D 2,Tsutomu Hanabusa,2013,15,4,No,7
+Scream 2,Wes Craven,1997,19,4,No,10
+Scream 3,Wes Craven,2000,23,4,No,8
+Shutter,Banjong Pisanthanakun & Parkpoom Wongpoom,2004,11,4,Yes,7
+Silent Hill: Revelation,Michael J. Bassett,2012,22,4,No,9
+Sinister,Scott Derrickson,2012,17,5,No,6
+Sinister 2,Ciarán Foy,2015,19,4,No,12
+Summer of 84,Anouk Whissell,2018,19,4,No,5
+The Amityville Horror,Andrew Douglas,2005,17,4,No,7
+The Burning,Tony Maylam,1981,21,4,No,9
+The Cleansing Hour,Damien LeVeck,2019,14,4,No,7
+The Conjuring,James Wan,2013,12,4,Yes,1
+The Conjuring 2,James Wan,2016,22,5,No,3
+The Crazies,Breck Eisner,2010,18,4,No,16
+The Crucifixion,Xavier Gens,2017,19,4.5,No,2
+The Curse of La Llorona,Michael Chaves,2019,20,4,No,8
+The Den,Zachary Donohue,2013,14,4,No,14
+The Descent,Neil Marshall,2005,16,4,No,7
+The Descent: Part 2,Jon Harris,2009,20,5,No,8
+The Evil Dead,Sam Raimi,1981,22,4,No,4
+The Gallows,Travis Cluff & Chris Lofing,2015,21,4,No,6
+The Grudge,Takashi Shimizu,2004,23,4,No,9
+The Grudge,Nicholas Pesce,2020,19,4,No,8
+The Haunting in Connecticut,Peter Cornwell,2009,26,4.5,No,8
+The Haunting in Connecticut 2: Ghosts of Georgia,Tom Elkins,2013,32,5,No,4
+The Lazarus Effect,David Gelb,2015,18,4.5,No,5
+The Messengers,Danny Pang,2007,27,4.5,No,7
+The Nun,Corin Hardy,2018,21,4.5,No,24
+The Possession of Michael King,David Jung,2014,20,4,No,4
+The Prowler,Joseph Zito,1981,23,4.5,No,7
+The Pyramid,Grégory Levasseur,2014,14,4,Yes,7
+The Quiet Ones,John Pogue,2014,23,4,No,4
+The Shed,Frank Sabatella,2019,16,4.5,No,5
+The Strangers,Bryan Bertino,2008,16,4.5,No,5
+The Texas Chainsaw Massacre 2,Tobe Hooper,1986,6,4,No,8
+The Ward,John Carpenter,2010,15,4,No,6
+The Wolfman,Joe Johnston,2010,18,4,No,12
+The Woman in Black,James Watkins,2012,16,4,No,7
+The Woman in Black 2: Angel of Death,Tom Harper,2014,14,4,No,8
+Them,David Moreau,2006,16,4,No,5
+Underwater,William Eubank,2020,15,4,No,7
+Urban Legend,Jamie Blanks,1998,17,4,No,9
+V/H/S/2,Simon Barrett,2013,14,4,No,11
+Viral,Henry Joost,2016,20,4,No,7
+White Noise 2: The Light,Patrick Lussier,2007,24,4.5,No,6
+Winchester,Michael Spierig,2018,17,4,No,7
+Z (2019),Brandon Christensen,2019,9,4,No,6
+12 Hour Shift,Brea Grant,2020,1,1,No,10
+1922,Zak Hilditch,2017,2,1,Yes,5
+1BR,David Marmor,2019,3,0.5,No,5
+8213: Gacy House,Anthony Fankhauser,2010,2,0.5,No,6
+A Ghost Story,David Lowery,2017,3,1,No,1
+A Girl Walks Home Alone at Night,Ana Lily Amirpour,2014,0,0,No,4
+Abrakadabra,Luciano Onetti,2018,0,0,No,5
+Alone,John Hyams,2020,0,1.5,No,2
+Altered States,Ken Russell,1980,2,0.5,No,5
+Amnesiac,Michael Polish,2015,1,0.5,No,3
+Amulet,Romola Garai,2020,3,1.5,No,2
+Annihilation,Alex Garland,2018,4,1.5,Yes,3
+Antebellum,Gerard Bush,2020,2,0.5,No,1
+Antlers,Scott Cooper,2021,4,1,No,6
+Antrum: The Deadliest Film Ever Made.,David Amito,2018,0,0,No,56
+Aquaslash,Renaud Gauthier,2019,0,0,No,13
+Area 51,Oren Peli,2015,4,1,No,7
+Audition,Takashi Miike,1999,1,0.5,No,3
+Backcountry,Adam MacDonald,2014,4,0.5,Yes,1
+Basket Case,Frank Henenlotter,1982,4,2.5,No,6
+Baskin,Can Evrenol,2015,2,0.5,No,5
+Beauty and the Beast,Juraj Herz,1978,2,0.5,No,3
+Berberian Sound Studio,Peter Strickland,2012,0,0,No,0
+Berlin Syndrome,Cate Shortland,2017,1,0.5,No,2
+Bird Box,Susanne Bier,2018,4,0.5,Yes,27
+Black Christmas,Bob Clark,1974,4,1.5,No,6
+Black Sheep,Jonathan King,2006,3,1.5,No,26
+Black Wake,Jeremiah Kipp,2018,2,0.5,No,10
+Blade,Stephen Norrington,1998,1,1,No,119
+Blood Vessel,Justin Dix,2019,3,1,No,7
+Bodies Bodies Bodies,Halina Reijn,2022,4,1,No,5
+Bone Tomahawk,S. Craig Zahler,2015,0,0,No,12
+Born of Fire,Jamil Dehlavi,1987,4,1,No,2
+Boys in the Trees,Nicholas Verso,2016,3,1,No,2
+Brain Damage,Frank Henenlotter,1988,0,0,No,10
+Bram Stoker’s Dracula,Francis Ford Coppola,1992,2,0.5,No,7
+Bride of Re-Animator,Brian Yuzna,1990,1,0,No,9
+Butterfly Kisses,Erik Kristopher Myers,2018,2,1,No,2
+C.H.U.D.,Douglas Cheek,1984,1,0.5,No,12
+Calvaire (The Ordeal),Fabrice Du Welz,2004,2,0.5,No,6
+Cam,Daniel Goldhaber,2018,1,0.5,Yes,1
+Camp Twilight,Brandon Amelotte,2020,3,1,No,7
+Candyman,Nia DaCosta,2021,3,0.5,No,8
+Cape Fear,Martin Scorsese,1991,4,1.5,No,5
+Cargo,"Ben Howling,  Yolanda Ramke",2017,2,0.5,Yes,4
+Carnival of Souls,Herk Harvey,1962,1,0.5,No,3
+Carrie,Brian De Palma,1976,1,0.5,No,73
+Carrie,Kimberly Peirce,2013,4,1,No,22
+Cat People,Jacques Tourneur,1942,2,1,No,3
+Cemetery Man,Michele Soavi,1994,0,0,No,10
+Censor,Prano Bailey-Bond,2021,3,1,No,2
+Chained,Jennifer Chambers Lynch,2012,0,0,No,7
+Children of Sorrow,Jourdan McClure,2012,2,0.5,No,10
+Coherence,James War Byrkit,2013,1,0.5,No,1
+Cold Creek Manor,Mike Figgis,2003,2,0.5,No,3
+Cold Skin,Xavier Gens,2017,4,2,No,7
+Color Out of Space,Richard Stanley,2019,4,1,No,6
+Creepshow,George A. Romero,1982,0,1,No,8
+Creepshow 2,Michael Gornick,1987,3,1.5,No,9
+Cube,Vincenzo Natali,1997,1,0.5,No,5
+Cube 2: Hypercube,Andrzej Sekula,2002,2,0.5,No,8
+Cube Zero,Ernie Barbarash,2004,1,0.5,No,10
+Cujo,Lewis Teague,1983,4,1,No,4
+Cyberbully,Ben Chanan,2015,1,1,No,1
+Dark Encounter,Carl Strathie,2019,2,0.5,No,5
+Dark Shadows,Tim Burton,2012,2,0.5,No,14
+Dark Waters,Mariano Baino,1993,2,0.5,No,3
+Dead Alive (Braindead),Peter Jackson,1992,3,1,No,51
+Dead Calm,Phillip Noyce,1989,2,1,No,2
+Dead Shack,Peter Ricq,2017,3,2,No,7
+Death Becomes Her,Robert Zemeckis,1992,0,0,No,3
+Deep Dark,Michael Medaglia,2015,2,1,No,2
+Dementer,Chad Crawford Kinkle,2019,1,0.5,No,2
+Dementia,Mike Testin,2015,0,0,No,2
+Devil,John Erick Dowdle,2010,4,1.5,No,4
+Devil in the Dark,Tim Brown,2017,2,0.5,No,3
+Dismissed,Benjamin Arfmann,2017,0,0,No,2
+Donnie Darko,Richard Kelly,2001,3,1,No,2
+Don’t Hang Up,Damien Macac,2016,4,4,No,3
+Don’t Look Now,Nicolas Roeg,1973,1,0.5,No,1
+Dracula Untold,Gary Shore,2014,4,1,No,12
+Dream House,Jim Sheridan,2011,3,0.5,No,3
+Dreamkatcher,Kerry Harris,2020,4,1.5,No,3
+Eden Lake,James Watkins,2008,3,1,No,5
+Edward Scissorhands,Tim Burton,1990,0,0,No,1
+Emelie,Michael Thelin,2015,3,0.5,Yes,2
+Enter the Void,Gaspar Noé,2009,3,2,No,1
+Eraserhead,David Lynch,1977,2,0.5,No,1
+Errementari: The Blacksmith and the Devil,Paul Urkijo Alijo,2017,1,0.5,Yes,4
+Escape from Tomorrow,Randy Moore,2013,3,0.5,No,1
+Escape Room,Adam Robitel,2019,4,1.5,No,4
+Escape Room: Tournament of Champions,Adam Robitel,2021,3,1,No,5
+Europa Report,Sebastián Cordero,2013,1,0.5,No,4
+Eyes Without a Face,Georges Franju,1960,1,0.5,No,2
+False Positive,John Lee,2021,2,2,Yes,1
+Fear of Rain,Castille Landon,2021,1,0.5,No,0
+Final Destination,James Wong,2000,4,2,Yes,6
+Final Destination 2,David R. Ellis,2003,3,1,Yes,7
+Forgotten (Gi-eok-ui bam),Hang-jun Jang,2017,3,1,Yes,2
+Four Hands,Oliver Kienle,2017,1,0.5,No,3
+Frailty,Bill Paxton,2001,0,0,No,4
+Friday the 13th Part VII: The New Blood,John Carl Buechler,1988,4,1,No,15
+Friday the 13th Part VIII: Jason Takes Manhattan,Rob Hedden,1989,4,0,No,19
+Fright Night,Tom Holland,1985,3,1,No,4
+Frozen,Adam Green,2010,1,0.5,No,2
+Funny Games,Michael Haneke,1997,1,0.5,No,2
+Gerald’s Game,Mike Flanagan,2017,3,0.5,Yes,1
+Godzilla vs Kong,Adam Wingard,2021,0,0,No,2
+Goodnight Mommy,Severin Fiala,2014,1,0.5,No,2
+Grabbers,Jon Wright,2012,1,0.5,No,7
+Green Room,Jeremy Saulnier,2015,1,0.5,Yes,10
+Guns Akimbo,Jason Lei Howden,2020,2,1,No,9
+Hannibal,Ridley Scott,2001,2,0.5,No,4
+Hannibal Rising,Peter Webber,2007,0,0,No,7
+Hard Candy,David Slade,2005,1,1,No,1
+Haze,Shinya Tsukamoto,2005,1,0.5,No,1
+Here Alone,Rod Blackhurst,2016,2,0.5,Yes,2
+Here Comes Hell,Jack McHenry,2019,2,2,No,5
+Honeydew,Devereux Milburn,2020,2,1,No,4
+Honeymoon,Leigh Janiak,2014,3,0.5,No,1
+Horns,Alexandre Aja,2013,3,0.5,No,3
+Horse Girl,Jeff Baena,2020,1,0.5,Yes,1
+Hostel,Eli Roth,2005,2,0.5,No,8
+Hosts,Adam Leader,2020,4,1.5,No,5
+Hot Fuzz,Edgar Wright,2007,1,1.5,No,7
+Hotel Inferno,Giulio De Santi,2013,3,1,No,11
+Hounds of Love,Ben Young,2016,0,0,No,1
+Hour of the Wolf,Ingmar Bergman,1968,1,0.5,No,1
+House,Nobuhiko Obayashi,1977,0,0,No,6
+House Of Wax,André De Toth,1953,4,0.5,No,6
+I Am Not a Serial Killer,Billy O’Brien,2016,3,1,No,2
+I Am the Pretty Thing That Lives in the House,Oz Perkins,2016,4,0.5,Yes,1
+I Saw The Devil,Kim Jee-woon,2010,2,1,No,7
+I’m Thinking of Ending Things,Charlie Kaufman,2020,1,0.5,Yes,1
+Impetigore,Joko Anwar,2019,4,2,No,6
+In Fabric,Peter Strickland,2019,1,0.5,No,3
+In the Earth,Ben Wheatley,2021,0,0,No,3
+In the Tall Grass,Vincenzo Natali,2019,4,1,Yes,5
+Infinity Pool,Brandon Cronenberg,2023,4,1.5,No,4
+Inside,Alexandre Bustillo,2007,4,1,No,6
+Interstellar,Christopher Nolan,2014,1,1.5,No,1
+Intruders,Adam Schindler,2015,4,1,No,2
+Invasion of the Body Snatchers,Philip Kaufman,1978,4,1,No,3
+Jacob’s Ladder,Adrian Lyne,1990,4,1,No,2
+Jakob’s Wife,Travis Stevens,2021,2,1,No,4
+Jason Goes to Hell: The Final Friday,Adam Marcus,1993,4,1,No,22
+Jaws,Steven Spielberg,1975,4,2.5,No,5
+Jaws: The Revenge,Joseph Sargent,1987,3,0.5,No,3
+Joy Ride,John Dahl,2001,2,0.5,No,2
+Kate,Cedric Nicolas-Troyan,2021,1,0,Yes,8
+Kill List,Ben Wheatley,2011,1,0.5,No,6
+Killer Klowns From Outer Space,Stephen Chiodo,1988,2,1,No,7
+Knock Knock,Eli Roth,2015,2,0.5,No,1
+Knowing,Alex Proyas,2009,2,1,No,2
+Koko-di Koko-da,Johannes Nyholm,2020,0,0,No,3
+Kolobos,Daniel Liatowitsch,1999,4,1,No,5
+Kuroneko,Kaneto Shindō,1968,1,0.5,No,2
+Lake Mungo,Joel Anderson,2008,1,0.5,No,0
+Lamb,Vladimar Johannsson,2021,0,0,No,1
+Leprechaun 2,Rodman Flender,1994,1,0,No,6
+Let Me In,Matt Reeves,2010,3,0.5,No,5
+Let The Right One In,Tomas Alfredson,2008,2,0.5,No,6
+Liar Liar,Reed Hancock,2023,3,1.5,No,0
+Lo,Travis Betz,2009,2,0.5,No,0
+Look Away,Assaf Bernstein,2018,0,1.5,No,1
+Lost Creek,Colin Adams-Toomey,2016,2,0.5,No,1
+Lost Highway,David Lynch,1997,1,0.5,No,1
+Lucky,Natasha Kermani,2020,1,0.5,No,1
+Ma,Tate Taylor,2019,3,1,No,4
+Maggie,Henry Hobson,2015,4,0.5,No,1
+Maléfique,Eric Valette,2002,0,0,No,3
+Malice,Harold Becker,1993,3,1,No,2
+Maximum Overdrive,Stephen King,1986,4,1,No,7
+May,Lucky McKee,2002,0,0,No,4
+Mayhem,Joe Lynch,2017,2,0.5,No,14
+Megan Is Missing,Michael Goi,2011,1,0.5,No,2
+Midsommar,Ari Aster,2019,3,1,No,7
+Misery,Rob Reiner,1990,3,0.5,No,2
+Morgan,Luke Scott,2016,3,0.5,No,8
+Mulholland Drive,David Lynch,2001,1,1,No,1
+Murder Death Koreatown,Anonymous,2020,2,1,No,1
+My Friend Dahmer,Marc Meyers,2017,0,0,No,0
+My Heart Can’t Beat Unless You Tell It To,Jonathan Cuartas,2020,1,0.5,No,3
+Necromentia,Pearry Reginald Teo,2009,0,0,No,3
+Neighbour No. 13,Yasuo Inoue,2005,0,0,No,3
+Nerve,Henry Joost,2016,1,0.5,No,1
+Night of the Comet,Thom Eberhardt,1984,2,0.5,No,3
+Nina Forever,Ben Blaine,2015,1,0,No,2
+No Escape (Follow Me),Will Wernick,2020,2,2,No,6
+No One Gets Out Alive,Santiago Menghini,2021,4,1.5,No,5
+Nocturnal Animals,Tom Ford,2016,1,1,No,4
+Nope,Jordan Peele,2022,1,3,No,6
+Noroi: The Curse,Kôji Shiraishi,2005,4,1,No,1
+Occult Angel,Andy Roberts,2018,3,1,No,1
+OLD,M. Night Shyamalan,2021,2,0,No,6
+One Hour Photo,Mark Romanek,2002,1,0.5,No,0
+Only Lovers Left Alive,Jim Jarmusch,2013,0,0,Yes,2
+Peninsula,Yeon Sang-ho,2020,4,1,No,10
+Perfect,Eddie Alcazar,2018,0,0,No,2
+Perfect Blue,Satoshi Kon,1997,0,0,No,2
+Personal Shopper,Olivier Assayas,2016,4,0.5,No,1
+Pet,Carles Torrens,2016,2,1,No,3
+Phoenix Forgotten,Justin Barber,2017,0,0,No,2
+Pontypool,Bruce McDonald,2008,1,0.5,No,2
+Porno,Keola Racela,2019,2,2,No,5
+Possum,Matthew Holness,2018,4,1,No,1
+Prevenge,Alice Lowe,2016,0,0.5,No,7
+Prey,Thomas Sieben,2021,1,0.5,Yes,3
+Primal Rage,Patrick Magee,2018,4,2,No,5
+Prisoners of the Ghostland,Sion Sono,2021,1,0,No,4
+Psycho,Alfred Hitchcock,1960,2,0.5,No,2
+Psycho Goreman,Steven Kostanski,2020,1,0,No,25
+Pulse / Kairo,Kiyoshi Kurosawa,2001,2,0.5,No,2
+Random Acts of Violence,Jay Baruchel,2020,0,0,No,8
+Rare Exports: A Christmas Tale,Jalmari Helander,2010,4,0.5,No,3
+Ravenous,Antonia Bird,1999,4,1,No,8
+Raw,Julia Ducournau,2016,3,1,Yes,3
+Rawhead Rex,George Pavlou,1986,3,1.5,No,8
+Re-Animator,Stuart Gordon,1985,4,1,No,9
+Regression,Alejandro Amenábar,2015,3,1,No,1
+Relic,Natalie Erika James,2020,3,0.5,No,1
+Reminiscence,Lisa Joy,2021,1,1,No,2
+Resolution,Justin Benson,2012,2,0.5,No,1
+Ringu 0: Birthday,Norio Tsuruta,2000,0,0,No,6
+Ringu 2,Hideo Nakata,1999,1,0.5,No,2
+Ringu: Kanzenban,Chisui Takigawa,1995,2,0.5,No,2
+Rosemary’s Baby,Roman Polanski,1968,0,0,No,1
+Run,Aneesh Chaganty,2020,1,0,Yes,2
+Sadako,Hideo Nakata,2019,3,0.5,No,2
+Saint Maud,Rose Glass,2020,2,1,No,1
+Savage Intruder (Hollywood Horror House),Donald Wolfe,1970,3,0.5,No,4
+Saw VI,Kevin Greutert,2009,3,0.5,No,7
+Scare Me,Josh Ruben,2020,4,0.5,No,1
+Seance,Simon Barrett,2021,3,1.5,No,6
+Searching,Aneesh Chaganty,2018,0,0,No,0
+Sequence Break,Graham Skipper,2017,3,0.5,No,2
+Session 9,Brad Anderson,2001,0,0,No,3
+Seven,David Fincher,1995,1,0.5,No,5
+Sheitan,Kim Shapiron,2006,2,1.5,No,4
+Sleepy Hollow,Tim Burton,1999,1,0.5,No,18
+Society,Brian Yuzna,1989,1,0.5,No,3
+Sphere,Barry Levinson,1998,4,1,Yes,2
+Spiral (Rasen),George Iida,1998,1,0.5,No,3
+Split,M. Night Shyamalan,2016,3,0.5,No,2
+Spontaneous,Brian Duffield,2020,3,0.5,No,41
+Spring,Justin Benson,2014,1,0.5,No,2
+Sputnik,Egor Abramenko,2020,3,0.5,No,5
+StageFright,Michele Soavi,1987,2,0.5,No,10
+Stake Land,Jim Mickle,2010,1,0.5,No,10
+Starfish,A.T. White,2018,4,1,No,1
+Stay Out Of The F**king Attic,Jerren Lauder,2020,2,1,No,6
+Stoker,Park Chan-wook,2013,0,1,No,3
+Street Trash,J. Michael Muro,1987,0,0,No,11
+Suicide Club,Sion Sono,2001,0,0,No,54
+Suspiria,Luca Guadagnino,2018,2,0.5,No,6
+Tale of the Mummy,Russell Mulcahy,1998,4,0.5,No,7
+The 9th Life of Louis Drax,Alexandre Aja,2016,4,1,No,1
+The ABCs of Death,27 different directors,2012,0,0,No,26
+The Abyss,James Cameron,1989,2,0.5,No,2
+The Advent Calendar,Patrick Ridremont,2021,3,1.5,No,7
+The Amusement Park,George A. Romero,2019,0,0,No,1
+The Axiom,Nicholas Woods,2018,4,2,No,4
+The Batman,Matt Reeves,2022,4,1,No,7
+The Beach House,Jeffrey A. Brown,2020,1,0.5,No,3
+The Black Phone,Scott Derrickson,2022,3,2,No,5
+The Blackcoat’s Daughter,Osgood Perkins,2015,3,0.5,No,4
+The Blair Witch Project,Daniel Myrick & Eduardo Sánchez,1999,0,0,No,0
+The Blob,Irvin S. Yeaworth Jr.,1958,3,0.5,No,23
+The Boy,Craig Macneill,2015,1,0.5,No,2
+The Butterfly Effect,Eric Bress,2004,4,1,No,2
+The Call,Lee Chung-hyun,2020,2,1,Yes,3
+The Closet,Kwang-bin Kim,2020,3,2,No,2
+The Clovehitch Killer,Duncan Skiles,2018,0,0,No,1
+The Collector,Marcus Dunstan,2009,2,1,No,8
+The Collingswood Story,Michael Costanza,2002,4,0.5,No,2
+The Conspiracy,Christopher MacBride,2012,1,0.5,No,1
+The Conversation,Francis Ford Coppola,1974,1,0.5,No,0
+The Craft,Andrew Fleming,1996,4,1,No,1
+The Cropsey Incident,Julian Grant,2017,0,0,No,4
+The Dead Don’t Die,Jim Jarmusch,2019,0,0,No,7
+The Deeper You Dig,John Adams,2020,2,1,No,2
+The Dentist,Brian Yuzna,1996,3,0.5,No,4
+The Dentist 2,Brian Yuzna,1998,2,0.5,No,3
+The Devil’s Backbone,Guillermo del Toro,2001,4,1.5,No,3
+The Devil’s Rejects,Rob Zombie,2005,0,0,No,10
+The Eyes of My Mother,Nicolas Pesce,2016,0,0,Yes,4
+The Final Destination,David R. Ellis,2009,4,1,No,11
+The Fly,David Cronenberg,1986,2,0.5,No,2
+The Fourth Kind,Olatunde Osunsanmi,2009,3,1,No,0
+The Funeral Home,Mauro Iván Ojeda,2020,3,2.5,Yes,5
+The Girl with All the Gifts,Colm McCarthy,2016,3,1,No,8
+The Green Inferno,Eli Roth,2013,4,1,No,14
+The Happening,M. Night Shyamalan,2008,1,0.5,No,11
+The Happiness of the Katakuris,Takashi Miike,2001,4,0.5,No,7
+The Harvest,John McNaughton,2013,0,0,No,2
+The Haunting,Robert Wise,1963,3,1,No,1
+The Heretics,Chad Archibald,2017,4,1.5,Yes,4
+The Hole,Nick Hamm,2001,3,0.5,No,3
+The House of the Devil,Ti West,2009,4,1,No,3
+The Human Centipede – First Sequence,Tom Six,2009,4,1.5,No,3
+The Hunt,Craig Zobel,2020,4,1,No,12
+The Innocents,Jack Clayton,1961,4,0.5,No,3
+The Killing of a Sacred Deer,Yorgos Lanthimos,2017,3,0.5,No,1
+The Last Broadcast,Stefan Avalos,1998,1,0.5,No,2
+The Last House on the Left,Dennis Iliadis,2009,4,0.5,No,6
+The Legend of Boggy Creek,Charles B. Pierce,1972,3,0.5,No,0
+The Lighthouse,Robert Eggers,2019,4,1,No,2
+The Limehouse Golem,Juan Carlos Medina,2016,0,0,No,5
+The Little Stranger,Lenny Abrahamson,2018,0,0,No,1
+The Little Things,John Lee Hancock,2021,3,0,No,1
+The Lords of Salem,Rob Zombie,2012,3,1,No,4
+The Love Witch,Anna Biller,2016,0,0,No,3
+The Lovebirds,Michael Showalter,2020,2,0.5,Yes,1
+The Loved Ones,Sean Byrne,2009,3,1,No,4
+The McPherson Tape,Dean Alioto,1989,0,0,No,0
+The Medium,Banjong Pisanthanakun,2021,4,2.5,No,4
+The Midnight Meat Train,Ryahei Kitamura,2008,1,0.5,No,7
+The Mothman Prophecies,Mark Pellington,2002,4,1,No,1
+The Neighbor,Marcus Dunstan,2016,3,1,No,3
+The Neon Demon,Nicolas Winding Refn,2016,2,0.5,No,3
+The Nightmare Gallery,Gene Blalock,2019,2,0.5,No,1
+The Ninth Gate,Roman Polanski,1999,0,0,No,2
+The Number 23,Joel Schumacher,2007,3,0.5,No,1
+The Omen,Richard Donner,1976,1,0.5,No,5
+The Ones Below,David Farr,2015,0,0,Yes,2
+The Others,Alejandro Amenábar,2001,4,2,No,2
+The Perfection,Richard Shepard,2019,1,0.5,Yes,3
+The Perfume of the Lady in Black,Francesco Barilli,1974,4,1,No,2
+The Pool,Ping Lumpraploeng,2018,2,1,No,2
+The Poughkeepsie Tapes,John Erick Dowdle,2007,4,1,No,3
+The Reflecting Skin,Philip Ridley,1990,0,0,No,2
+The Return of the Living Dead,Dan O' Bannon,1985,1,0.5,No,10
+The Ring Virus,Kim Dong-bin,1999,3,0.5,No,1
+The Ruins,Carter Smith,2008,4,1.5,No,6
+The Sacrament,Ti West,2013,2,0.5,No,12
+The Sand,Isaac Gabaeff,2015,0,0,No,6
+The Shape of Water,Guillermo del Toro,2017,2,0.5,No,4
+The Shining,Stanley Kubrick,1980,3,0.5,Yes,1
+The Silence of the Lambs,Jonathan Demme,1991,0,0,No,6
+The Special,B. Harrison Smith,2020,1,0,No,2
+The Stalker,John Giorgio,2020,0,0,No,2
+The Suicide Squad,James Gunn,2021,3,1,No,23
+The Swerve,Dean Kapsalis,2019,0,0,No,2
+The Texas Chain Saw Massacre,Tobe Hooper,1974,2,1,No,5
+The Transfiguration,Michael OaShea,2016,2,1,No,2
+The Vast of Night,Andrew Patterson,2020,0,0,No,0
+The Village,M. Night Shyamalan,2004,4,1,No,1
+The Voices,Marjane Satrapi,2014,3,0.5,No,3
+The Wailing,Na Hong-jin,2016,4,1,Yes,3
+The Wicker Man,Robin Hardy,1973,4,0.5,No,1
+The Witch,Robert Eggers,2015,4,1.5,Yes,4
+Thesis,Alejandro Amenábar,1996,3,0.5,No,1
+They Look Like People,Perry Blackshear,2015,2,0.5,No,0
+Thor: Love and Thunder,Taika Waititi,2022,2,1,No,7
+Timecrimes,Nacho Vigalondo,2007,3,0.5,No,1
+Tokyo Gore Police,Yoshihiro Nishimura,2008,3,1,No,50
+Train to Busan,Sang-ho Yeon,2016,4,1,Yes,12
+Trash Fire,Richard Bates Jr.,2016,0,0,Yes,3
+Tusk,Kevin Smith,2014,0,0,Yes,2
+Unsane,Steven Soderbergh,2018,2,0.5,No,2
+Vacancy 3: Terror Trap,Dan Garcia,2010,1,0.5,No,5
+Van Helsing,Stephen Sommers,2004,3,0.5,No,8
+VFW,Joe Begos,2019,2,1,No,11
+Videodrome,David Cronenberg,1983,1,0.5,No,3
+Village of the Damned,John Carpenter,1995,2,2,No,7
+Vivarium,Lorcan Finnegan,2020,0,0,No,2
+Wait Until Dark,Terence Young,1967,1,0.5,No,2
+Watch If You Dare,Jill Gevargizian,2018,0,0,No,6
+We Are What We Are,Jim Mickle,2013,2,1,No,4
+We Need To Do Something,Sean King O' Grady,2021,2,2,No,2
+Wildling,Fritz Bathm,2018,4,1.5,No,5
+Wishmaster,Robert Kurtzman,1997,4,2.5,No,7
+Wishmaster 2: Evil Never Dies,Jack Sholder,1999,3,2,No,24
+Woe,Matthew Goodhue,2020,3,1,No,21
+Wolf Creek,Greg McLean,2005,0,0,No,22
+Wolf Creek 2,Greg McLean,2013,3,1,No,10
+WolfCop,Lowell Dean,2014,0,0,No,40
+Would You Rather,David Guy Levy,2012,3,1,Yes,20
+Zodiac,David Fincher,2007,3,0.5,No,27
+Zombieland: Double Tap,Ruben Fleischer,2019,2,0.5,No,18
